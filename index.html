@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iAnyFeature — Premium iOS Apps, Tweaks & Utilities</title>
+    <title>iAnyFeature — Premium iOS & macOS Apps, Tweaks & Utilities</title>
     <link rel="icon" href="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Firebase & EmailJS SDKs for Respring Portal -->
@@ -19,6 +19,7 @@
             --green-hover: #28a745;
             --orange: #ff9500;
             --purple: #af52de;
+            --cyan: #00c7be;
             --red: #ff3b30;
             --bg: #f5f5f7;
             --bg-secondary: #fbfbfd;
@@ -43,6 +44,7 @@
             --green-hover: #32d74b;
             --orange: #ff9f0a;
             --purple: #bf5af2;
+            --cyan: #64d2ff;
             --red: #ff453a;
             --bg: #000000;
             --bg-secondary: #1c1c1e;
@@ -357,7 +359,7 @@
         /* ================= HOME HERO BANNER ================= */
         .banner {
             width: 100%;
-            min-height: 410px;
+            min-height: 420px;
             background: url('https://www.onecom.co.uk/hubfs/Mac%20Images/mac.png') center/cover no-repeat;
             display: flex;
             align-items: center;
@@ -370,7 +372,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(10, 15, 30, 0.72), rgba(0, 55, 125, 0.65));
+            background: linear-gradient(135deg, rgba(10, 15, 30, 0.74), rgba(0, 55, 125, 0.66));
             backdrop-filter: blur(2px);
         }
 
@@ -380,7 +382,7 @@
             text-align: center;
             color: #ffffff;
             padding: 40px 20px;
-            max-width: 720px;
+            max-width: 740px;
         }
 
         .hero-badge {
@@ -459,7 +461,7 @@
         /* ================= BENTO GRID CARDS ================= */
         .bento-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 22px;
         }
 
@@ -484,6 +486,25 @@
             transform: translateY(-6px);
             border-color: var(--primary);
             box-shadow: var(--shadow-md);
+        }
+
+        .nav-card.featured-bento {
+            border-color: rgba(0, 122, 255, 0.35);
+            background: linear-gradient(145deg, var(--card-bg), rgba(0, 122, 255, 0.05));
+        }
+
+        .new-pill {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #007aff, #00c7be);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
         }
 
         .card-icon-wrap {
@@ -529,6 +550,43 @@
             transition: transform 0.2s ease;
         }
 
+        /* ================= PLATFORM FILTER BAR ================= */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .filter-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.26);
+        }
+
         /* ================= APPS SHOWCASE CARDS ================= */
         .app-card {
             background: var(--card-bg);
@@ -542,6 +600,11 @@
 
         .app-card:hover {
             box-shadow: var(--shadow-md);
+        }
+
+        .app-card.featured-mac-card {
+            border: 1.5px solid rgba(0, 122, 255, 0.35);
+            box-shadow: 0 14px 38px rgba(0, 122, 255, 0.08);
         }
 
         .app-top-bar {
@@ -569,11 +632,35 @@
             object-fit: cover;
         }
 
+        .puremac-squircle {
+            width: 82px;
+            height: 82px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #007aff 0%, #00c7be 55%, #af52de 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 2.3rem;
+            box-shadow: 0 10px 24px rgba(0, 122, 255, 0.32);
+            flex-shrink: 0;
+        }
+
         .app-identity h2 {
             margin: 0 0 8px;
             font-size: 1.75rem;
             font-weight: 800;
             letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .badge {
@@ -581,11 +668,109 @@
             color: var(--primary);
             padding: 6px 13px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .badge-purple {
+            background: rgba(175, 82, 222, 0.12);
+            color: var(--purple);
+        }
+
+        .badge-cyan {
+            background: rgba(0, 199, 190, 0.14);
+            color: #009e97;
+        }
+
+        [data-theme="dark"] .badge-cyan {
+            color: var(--cyan);
+        }
+
+        /* Interactive Feature Tabs inside PureMac Card */
+        .sub-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .sub-tab-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+
+        .sub-tab-btn:hover {
+            color: var(--text);
+            border-color: var(--primary);
+        }
+
+        .sub-tab-btn.active {
+            background: rgba(0, 122, 255, 0.12);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .sub-panel {
+            display: none;
+        }
+
+        .sub-panel.active {
+            display: block;
+            animation: viewFadeIn 0.25s ease;
+        }
+
+        .feature-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .mini-spec {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .mini-spec i {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-top: 3px;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .mini-spec strong {
+            display: block;
+            font-size: 0.94rem;
+            margin-bottom: 3px;
+            color: var(--text);
+        }
+
+        .mini-spec span {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            display: block;
         }
 
         .release-notes {
@@ -1398,7 +1583,7 @@
         <button class="drawer-link" data-nav="apps" onclick="navigateTo('apps', true)"><i class="fa-solid fa-mobile-screen"></i> My Apps</button>
         <button class="drawer-link" data-nav="altstore" onclick="navigateTo('altstore', true)"><i class="fa-solid fa-store"></i> AltStore Source</button>
         <button class="drawer-link" data-nav="games" onclick="navigateTo('games', true)"><i class="fa-solid fa-gamepad"></i> Game Console</button>
-        <button class="drawer-link" data-nav="help" onclick="navigateTo('help', true)"><i class="fa-solid fa-circle-question"></i> Help & Guides</button>
+        <button class="drawer-link" data-nav="help" onclick="navigateTo('help', true)"><i class="fa-solid fa-circle-question"></i> Help &amp; Guides</button>
         <button class="drawer-link" data-nav="copyrights" onclick="navigateTo('copyrights', true)"><i class="fa-solid fa-copyright"></i> Product Copyrights</button>
         <button class="drawer-link danger-link" data-nav="respring" onclick="navigateTo('respring', true)"><i class="fa-solid fa-power-off"></i> Respring Portal</button>
     </nav>
@@ -1410,15 +1595,15 @@
         <section id="view-home" class="page-view active">
             <div class="banner">
                 <div class="banner-content">
-                    <div class="hero-badge"><i class="fa-brands fa-apple"></i> iOS Utilities • Sideload & AltStore</div>
+                    <div class="hero-badge"><i class="fa-brands fa-apple"></i> iOS &amp; macOS 26 Utilities • Native Swift</div>
                     <h1>iAnyFeature</h1>
-                    <p>Premium iOS tweaks, apps, and utilities built for power users.</p>
+                    <p>Premium iOS &amp; macOS apps, tweaks, and system utilities built for power users.</p>
                     <div class="hero-cta-group">
-                        <button class="hero-btn hero-btn-primary" onclick="navigateTo('apps')">
-                            <i class="fa-solid fa-rocket"></i> Explore Apps
+                        <button class="hero-btn hero-btn-primary" onclick="openAppsFiltered('macos')">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> New: PureMac (macOS 26)
                         </button>
-                        <button class="hero-btn hero-btn-secondary" onclick="navigateTo('altstore')">
-                            <i class="fa-solid fa-plus"></i> Add AltStore Source
+                        <button class="hero-btn hero-btn-secondary" onclick="navigateTo('apps')">
+                            <i class="fa-solid fa-rocket"></i> Explore All Apps
                         </button>
                     </div>
                 </div>
@@ -1426,13 +1611,23 @@
 
             <div class="container" style="margin-top: 40px;">
                 <div class="bento-grid">
-                    <div class="nav-card" onclick="navigateTo('apps')">
+                    <div class="nav-card featured-bento" onclick="openAppsFiltered('macos')">
+                        <span class="new-pill">New Release</span>
+                        <div class="card-icon-wrap" style="background: linear-gradient(135deg, rgba(0,122,255,0.16), rgba(0,199,190,0.18)); color: var(--primary);">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>PureMac for macOS 26</h3>
+                        <p>Native SwiftUI Mac cleaner &amp; optimizer with on-device Apple Intelligence, zero-overhead telemetry, and Siri Shortcuts.</p>
+                        <span class="card-link-hint">Explore PureMac <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="nav-card" onclick="openAppsFiltered('ios')">
                         <div class="card-icon-wrap" style="background: rgba(0, 122, 255, 0.12); color: var(--primary);">
                             <i class="fa-brands fa-app-store-ios"></i>
                         </div>
-                        <h3>My Apps</h3>
-                        <p>Download LetsChat, Activity Monitor iOS, and my latest sideloadable applications.</p>
-                        <span class="card-link-hint">Browse IPAs <i class="fa-solid fa-arrow-right"></i></span>
+                        <h3>iOS Apps</h3>
+                        <p>Download LetsChat, Activity Monitor iOS, and my latest sideloadable iOS applications.</p>
+                        <span class="card-link-hint">Browse iOS IPAs <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
                     <div class="nav-card" onclick="navigateTo('altstore')">
@@ -1468,20 +1663,206 @@
         <!-- 2. MY APPS VIEW -->
         <section id="view-apps" class="page-view">
             <div class="page-header">
-                <div class="page-pill"><i class="fa-brands fa-app-store-ios"></i> Official Releases</div>
+                <div class="page-pill"><i class="fa-brands fa-apple"></i> macOS &amp; iOS Releases</div>
                 <h1>My Apps</h1>
-                <p>Download direct IPA packages or add our AltStore source for automatic over-the-air updates.</p>
+                <p>Native Swift applications for macOS 26+ and sideloadable utilities for iOS.</p>
             </div>
 
             <div class="container">
+                <!-- Platform Filter Bar -->
+                <div class="filter-bar" role="tablist" aria-label="Filter apps by platform">
+                    <button class="filter-pill active" data-platform-filter="all" onclick="filterApps('all')">
+                        <i class="fa-solid fa-layer-group"></i> All Apps (3)
+                    </button>
+                    <button class="filter-pill" data-platform-filter="macos" onclick="filterApps('macos')">
+                        <i class="fa-solid fa-desktop"></i> macOS (1)
+                    </button>
+                    <button class="filter-pill" data-platform-filter="ios" onclick="filterApps('ios')">
+                        <i class="fa-solid fa-mobile-screen"></i> iOS (2)
+                    </button>
+                </div>
+
+                <!-- NEW PRODUCT: PureMac (macOS 26+) -->
+                <div class="app-card featured-mac-card" data-platform="macos">
+                    <div class="app-top-bar">
+                        <div class="app-identity">
+                            <div class="puremac-squircle" aria-hidden="true">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h2>
+                                    PureMac
+                                    <span style="background: linear-gradient(135deg, #007aff, #00c7be); color: white; font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.4px; text-transform: uppercase;">New</span>
+                                </h2>
+                                <div class="badge-row">
+                                    <span class="badge"><i class="fa-solid fa-laptop"></i> macOS 26.0+</span>
+                                    <span class="badge badge-cyan"><i class="fa-solid fa-bolt"></i> Swift 6 &amp; SwiftUI</span>
+                                    <span class="badge badge-purple"><i class="fa-solid fa-brain"></i> Apple Intelligence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Feature Tabs -->
+                    <div class="sub-tabs">
+                        <button class="sub-tab-btn active" onclick="switchPureMacTab(this, 'pm-scanners')">
+                            <i class="fa-solid fa-broom"></i> 10+ Parallel Scanners
+                        </button>
+                        <button class="sub-tab-btn" onclick="switchPureMacTab(this, 'pm-ai')">
+                            <i class="fa-solid fa-brain"></i> Apple Intelligence &amp; Siri
+                        </button>
+                        <button class="sub-tab-btn" onclick="switchPureMacTab(this, 'pm-tools')">
+                            <i class="fa-solid fa-gauge-high"></i> Telemetry &amp; Admin Tools
+                        </button>
+                    </div>
+
+                    <div class="release-notes">
+                        <p style="margin-top: 0;">
+                            A native Swift 6 &amp; SwiftUI macOS system cleaner, security inspector, and performance optimizer built specifically for <strong>macOS 26+</strong>. Engineered with zero-overhead Mach kernel telemetry and 100% on-device Apple Intelligence.
+                        </p>
+
+                        <!-- Tab 1: Scanners & Security -->
+                        <div id="pm-scanners" class="sub-panel active">
+                            <div class="feature-grid-2">
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <div>
+                                        <strong>System Junk &amp; Installers</strong>
+                                        <span>Scans user/system caches, diagnostic logs, saved app states, Trash, and leftover <code>.dmg</code>, <code>.pkg</code> &amp; <code>.iso</code> installers.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-globe"></i>
+                                    <div>
+                                        <strong>Browser &amp; Privacy Cleaner</strong>
+                                        <span>Clears web &amp; code caches across Safari, Chrome, Arc, Brave, Microsoft Edge, and Firefox.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-hammer"></i>
+                                    <div>
+                                        <strong>Developer Trash</strong>
+                                        <span>Frees gigabytes from Xcode DerivedData, Archives, iOS DeviceSupport, Simulators, SwiftPM, CocoaPods, Homebrew, npm, pip, Gradle &amp; Cargo.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <div>
+                                        <strong>2-Stage SHA-256 Duplicates</strong>
+                                        <span>Ultra-fast duplicate finder using size grouping, 64 KB partial hashing, and full SHA-256 verification.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-box-open"></i>
+                                    <div>
+                                        <strong>Complete App Uninstaller &amp; Leftovers</strong>
+                                        <span>Removes <code>.app</code> bundles along with hidden Application Support, Caches, Preferences, Saved States &amp; Logs.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <div>
+                                        <strong>Signature &amp; Adware Security Scan</strong>
+                                        <span>Parallel <code>codesign --verify --strict</code> checks for tampered/ad-hoc apps plus LaunchAgent/Daemon adware detection.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Apple Intelligence & Siri -->
+                        <div id="pm-ai" class="sub-panel">
+                            <div class="feature-grid-2">
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-brain" style="color: var(--purple);"></i>
+                                    <div>
+                                        <strong>On-Device AI Health Advisor</strong>
+                                        <span>Powered by macOS 26 <code>FoundationModels</code> (<code>@Generable</code>) to analyze live RAM, CPU, and disk telemetry privately on-device.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-magnifying-glass" style="color: var(--purple);"></i>
+                                    <div>
+                                        <strong>AI File &amp; Threat Inspector</strong>
+                                        <span>Tap any scanned cache, leftover, or flagged item to get an instant plain-English safety explanation.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-comments" style="color: var(--purple);"></i>
+                                    <div>
+                                        <strong>Interactive "Ask PureMac" Chat</strong>
+                                        <span>Ask follow-up questions about your Mac's storage, memory pressure, or caches with full session context.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-microphone-lines" style="color: var(--purple);"></i>
+                                    <div>
+                                        <strong>Siri &amp; Shortcuts AppIntents</strong>
+                                        <span>Supports <em>"Check my Mac health in PureMac"</em> and <em>"Scan my Mac with PureMac"</em> hands-free.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Telemetry & Admin Tools -->
+                        <div id="pm-tools" class="sub-panel">
+                            <div class="feature-grid-2">
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-microchip" style="color: var(--green);"></i>
+                                    <div>
+                                        <strong>Zero-Overhead Mach Telemetry</strong>
+                                        <span>Real-time active/wired/compressed RAM, multi-core CPU load, SSD usage, and 0–100 Mac Health Ring.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-key" style="color: var(--orange);"></i>
+                                    <div>
+                                        <strong>Forever Admin Access</strong>
+                                        <span>Authorize once via Touch ID (<code>visudo</code>-validated <code>/etc/sudoers.d/puremac</code>) for passwordless system maintenance.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-screwdriver-wrench" style="color: var(--primary);"></i>
+                                    <div>
+                                        <strong>One-Click Maintenance Suite</strong>
+                                        <span>Purge Inactive RAM, Flush DNS, Reset QuickLook Cache, Clear Font Caches, Rebuild Spotlight, and Restart Finder &amp; Dock.</span>
+                                    </div>
+                                </div>
+                                <div class="mini-spec">
+                                    <i class="fa-solid fa-arrows-rotate" style="color: var(--cyan);"></i>
+                                    <div>
+                                        <strong>Unified App &amp; System Updater</strong>
+                                        <span>Checks macOS <code>softwareupdate</code>, Mac App Store receipts, and Homebrew Casks in parallel, with 5 built-in themes.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.85rem; margin: 18px 0 0;">
+                            © 2026 iAnyFeature. All rights reserved. Requires <strong>macOS 26.0 or later</strong> (Apple Silicon recommended for Apple Intelligence).
+                        </p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="https://github.com/Leo7247/PureMac/releases" target="_blank" class="btn">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download for macOS 26+
+                        </a>
+                        <a href="https://github.com/Leo7247/PureMac" target="_blank" class="btn btn-dark">
+                            <i class="fa-brands fa-github"></i> View Repository
+                        </a>
+                    </div>
+                </div>
+
                 <!-- LetsChat App Card -->
-                <div class="app-card">
+                <div class="app-card" data-platform="ios">
                     <div class="app-top-bar">
                         <div class="app-identity">
                             <img src="https://i.imgur.com/jrsS5mB.png" alt="LetsChat Icon">
                             <div>
                                 <h2>LetsChat iOS</h2>
-                                <span class="badge"><i class="fa-solid fa-code-commit"></i> V4.3.0 (Build 43) Public Release</span>
+                                <div class="badge-row">
+                                    <span class="badge"><i class="fa-brands fa-apple"></i> iOS</span>
+                                    <span class="badge"><i class="fa-solid fa-code-commit"></i> V4.3.0 (Build 43) Public Release</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1509,13 +1890,16 @@
                 </div>
 
                 <!-- Activity Monitor App Card -->
-                <div class="app-card">
+                <div class="app-card" data-platform="ios">
                     <div class="app-top-bar">
                         <div class="app-identity">
                             <img src="https://github.com/user-attachments/assets/a3cb32c3-3691-40ee-a67d-68b8011b58e9" alt="Activity Monitor Icon">
                             <div>
                                 <h2>Activity Monitor iOS</h2>
-                                <span class="badge"><i class="fa-solid fa-code-commit"></i> V11.00 (Build 1100)</span>
+                                <div class="badge-row">
+                                    <span class="badge"><i class="fa-brands fa-apple"></i> iOS</span>
+                                    <span class="badge"><i class="fa-solid fa-code-commit"></i> V11.00 (Build 1100)</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1572,7 +1956,7 @@
                     <i class="fa-solid fa-store"></i> Over-The-Air Updates
                 </div>
                 <h1>AltStore Repository</h1>
-                <p>Keep all iAnyFeature apps up to date automatically without re-downloading IPAs manually.</p>
+                <p>Keep all iAnyFeature iOS apps up to date automatically without re-downloading IPAs manually.</p>
             </div>
 
             <div class="container">
@@ -1603,7 +1987,7 @@
         <section id="view-games" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(175, 82, 222, 0.12); color: var(--purple);">
-                    <i class="fa-solid fa-gamepad"></i> Web & AR Arcade
+                    <i class="fa-solid fa-gamepad"></i> Web &amp; AR Arcade
                 </div>
                 <h1>Game Console</h1>
                 <p>Explore and play my custom browser-based interactive games and AR experiences.</p>
@@ -1645,16 +2029,16 @@
         <section id="view-help" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(255, 149, 0, 0.12); color: var(--orange);">
-                    <i class="fa-solid fa-circle-question"></i> Documentation & Support
+                    <i class="fa-solid fa-circle-question"></i> Documentation &amp; Support
                 </div>
-                <h1>Help & Tutorials</h1>
+                <h1>Help &amp; Tutorials</h1>
                 <p>Everything you need to know to install and maintain iAnyFeature apps.</p>
             </div>
 
             <div class="container" style="max-width: 860px;">
                 <div class="guide-card">
                     <h2><i class="fa-solid fa-laptop" style="color: var(--primary);"></i> 1. AltStore Initial Setup (Requires Computer)</h2>
-                    <p style="color: var(--text-secondary); margin: 0 0 20px;">To install our apps without jailbreaking, you first need AltStore. You will need a Windows or Mac computer for this initial step.</p>
+                    <p style="color: var(--text-secondary); margin: 0 0 20px;">To install our iOS apps without jailbreaking, you first need AltStore. You will need a Windows or Mac computer for this initial step.</p>
                     
                     <div class="warning-box">
                         <i class="fa-solid fa-triangle-exclamation"></i>
@@ -1743,7 +2127,17 @@
                     
                     <div class="faq-item open">
                         <button class="faq-question" onclick="toggleFaq(this)">
-                            <span>Why do apps expire after 7 days?</span>
+                            <span>What does PureMac require on macOS?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            PureMac requires <strong>macOS 26.0 or later</strong>. On-device Apple Intelligence features (AI Health Advisor, File Safety Inspector, and Ask PureMac chat) require an Apple Silicon Mac with Apple Intelligence enabled in System Settings. Granting Full Disk Access in <em>System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</em> lets PureMac scan Trash, Safari caches, and protected directories.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Why do sideloaded iOS apps expire after 7 days?</span>
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer">
@@ -1932,17 +2326,14 @@
         function navigateTo(pageId, closeDrawer = false) {
             if (!validPages.includes(pageId)) pageId = 'home';
 
-            // Update views
             document.querySelectorAll('.page-view').forEach(view => {
                 view.classList.toggle('active', view.id === `view-${pageId}`);
             });
 
-            // Update active nav states (desktop + mobile)
             document.querySelectorAll('[data-nav]').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
             });
 
-            // Sync URL hash without page jump
             if (window.location.hash !== `#${pageId}`) {
                 history.pushState(null, '', `#${pageId}`);
             }
@@ -1953,6 +2344,32 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAppsFiltered(platform) {
+            navigateTo('apps');
+            filterApps(platform);
+        }
+
+        function filterApps(platform) {
+            document.querySelectorAll('[data-platform-filter]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-platform-filter') === platform);
+            });
+
+            document.querySelectorAll('#view-apps .app-card').forEach(card => {
+                const cardPlatform = card.getAttribute('data-platform');
+                card.style.display = (platform === 'all' || cardPlatform === platform) ? 'block' : 'none';
+            });
+        }
+
+        function switchPureMacTab(btn, panelId) {
+            const card = btn.closest('.app-card');
+            card.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            card.querySelectorAll('.sub-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === panelId);
+            });
         }
 
         window.addEventListener('popstate', () => {
@@ -1980,7 +2397,6 @@
             showToast(`Switched to ${next.charAt(0).toUpperCase() + next.slice(1)} Mode`);
         }
 
-        // Initialize Theme & Route on Load
         (function initApp() {
             const savedTheme = localStorage.getItem('ianyfeature-theme');
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
