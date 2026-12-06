@@ -635,7 +635,7 @@
         .puremac-squircle {
             width: 82px;
             height: 82px;
-            border-radius: 22px;
+            border-radius: 20px;
             background: linear-gradient(135deg, #007aff 0%, #00c7be 55%, #af52de 100%);
             display: flex;
             align-items: center;
@@ -1686,7 +1686,12 @@
                 <div class="app-card featured-mac-card" data-platform="macos">
                     <div class="app-top-bar">
                         <div class="app-identity">
-                            <div class="puremac-squircle" aria-hidden="true">
+                            <img
+                                src="blob:https://github.com/2e913dc0-067f-4998-9536-c036367ed355"
+                                alt="PureMac Icon"
+                                onerror="this.style.display='none'; document.getElementById('puremac-fallback-icon').style.display='flex';"
+                            >
+                            <div id="puremac-fallback-icon" class="puremac-squircle" style="display: none;" aria-hidden="true">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i>
                             </div>
                             <div>
@@ -1843,8 +1848,8 @@
                     </div>
 
                     <div class="action-buttons">
-                        <a href="https://github.com/Leo7247/PureMac/releases" target="_blank" class="btn">
-                            <i class="fa-solid fa-cloud-arrow-down"></i> Download for macOS 26+
+                        <a href="https://raw.githubusercontent.com/Leo7247/iAnyFeature-Website/refs/heads/main/PureMac-Installer.pkg" class="btn">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download PureMac (.pkg)
                         </a>
                         <a href="https://github.com/Leo7247/PureMac" target="_blank" class="btn btn-dark">
                             <i class="fa-brands fa-github"></i> View Repository
