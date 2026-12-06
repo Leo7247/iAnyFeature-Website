@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iAnyFeature — Premium iOS & macOS Apps, Tweaks & Utilities</title>
+    <title>iAnyFeature — Premium iOS & macOS Apps, Shortcuts & Utilities</title>
     <link rel="icon" href="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Firebase & EmailJS SDKs for Respring Portal -->
@@ -20,6 +20,7 @@
             --orange: #ff9500;
             --purple: #af52de;
             --cyan: #00c7be;
+            --pink: #ff2d55;
             --red: #ff3b30;
             --bg: #f5f5f7;
             --bg-secondary: #fbfbfd;
@@ -45,6 +46,7 @@
             --orange: #ff9f0a;
             --purple: #bf5af2;
             --cyan: #64d2ff;
+            --pink: #ff375f;
             --red: #ff453a;
             --bg: #000000;
             --bg-secondary: #1c1c1e;
@@ -115,7 +117,7 @@
         .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             background: rgba(120, 120, 128, 0.1);
             padding: 5px;
             border-radius: 999px;
@@ -126,15 +128,16 @@
             border: none;
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 999px;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            white-space: nowrap;
         }
 
         .desktop-nav button:hover {
@@ -182,7 +185,7 @@
             display: none;
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 1060px) {
             .desktop-nav {
                 display: none;
             }
@@ -865,6 +868,230 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
 
+        /* ================= APPLE SHORTCUTS TAB ================= */
+        .creator-banner-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 30px 32px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .creator-profile-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 580px;
+        }
+
+        .creator-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .creator-profile-left h2 {
+            margin: 0 0 6px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .creator-profile-left p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .creator-stats-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .stat-chip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .shortcut-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .shortcut-search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 230px;
+            max-width: 340px;
+        }
+
+        .shortcut-search-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .shortcut-search-wrap input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .shortcut-search-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .shortcut-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .shortcut-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .shortcut-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .shortcut-glyph {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.35rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+            flex-shrink: 0;
+        }
+
+        .shortcut-metrics {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .shortcut-metrics span {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .shortcut-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.22rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .shortcut-card p {
+            margin: 0 0 20px;
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+
+        .shortcut-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .shortcut-btn {
+            flex: 1;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: var(--transition);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .shortcut-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .shortcut-btn-icloud {
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--primary);
+        }
+
+        .shortcut-btn-icloud:hover {
+            background: rgba(0, 122, 255, 0.2);
+        }
+
         /* ================= ALTSTORE REPO CARD ================= */
         .altstore-hero-card {
             background: var(--card-bg);
@@ -1533,10 +1760,10 @@
         }
 
         @media (max-width: 600px) {
-            .app-card, .guide-card, .markdown-container, .altstore-hero-card {
+            .app-card, .guide-card, .markdown-container, .altstore-hero-card, .creator-banner-card {
                 padding: 24px 20px;
             }
-            .app-identity {
+            .app-identity, .creator-profile-left {
                 flex-direction: column;
                 align-items: flex-start;
             }
@@ -1555,6 +1782,7 @@
         <nav class="desktop-nav" aria-label="Primary Navigation">
             <button data-nav="home" class="active" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Home</button>
             <button data-nav="apps" onclick="navigateTo('apps')"><i class="fa-solid fa-mobile-screen"></i> My Apps</button>
+            <button data-nav="shortcuts" onclick="navigateTo('shortcuts')"><i class="fa-solid fa-layer-group"></i> Shortcuts</button>
             <button data-nav="altstore" onclick="navigateTo('altstore')"><i class="fa-solid fa-store"></i> AltStore</button>
             <button data-nav="games" onclick="navigateTo('games')"><i class="fa-solid fa-gamepad"></i> Games</button>
             <button data-nav="help" onclick="navigateTo('help')"><i class="fa-solid fa-circle-question"></i> Help</button>
@@ -1581,6 +1809,7 @@
         </div>
         <button class="drawer-link active" data-nav="home" onclick="navigateTo('home', true)"><i class="fa-solid fa-house"></i> Home</button>
         <button class="drawer-link" data-nav="apps" onclick="navigateTo('apps', true)"><i class="fa-solid fa-mobile-screen"></i> My Apps</button>
+        <button class="drawer-link" data-nav="shortcuts" onclick="navigateTo('shortcuts', true)"><i class="fa-solid fa-layer-group"></i> Apple Shortcuts</button>
         <button class="drawer-link" data-nav="altstore" onclick="navigateTo('altstore', true)"><i class="fa-solid fa-store"></i> AltStore Source</button>
         <button class="drawer-link" data-nav="games" onclick="navigateTo('games', true)"><i class="fa-solid fa-gamepad"></i> Game Console</button>
         <button class="drawer-link" data-nav="help" onclick="navigateTo('help', true)"><i class="fa-solid fa-circle-question"></i> Help &amp; Guides</button>
@@ -1595,15 +1824,15 @@
         <section id="view-home" class="page-view active">
             <div class="banner">
                 <div class="banner-content">
-                    <div class="hero-badge"><i class="fa-brands fa-apple"></i> iOS &amp; macOS 26 Utilities • Native Swift</div>
+                    <div class="hero-badge"><i class="fa-brands fa-apple"></i> iOS &amp; macOS 26 Utilities • Native Swift &amp; Shortcuts</div>
                     <h1>iAnyFeature</h1>
-                    <p>Premium iOS &amp; macOS apps, tweaks, and system utilities built for power users.</p>
+                    <p>Premium iOS &amp; macOS apps, Apple Shortcuts, and system utilities built for power users.</p>
                     <div class="hero-cta-group">
                         <button class="hero-btn hero-btn-primary" onclick="openAppsFiltered('macos')">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> New: PureMac (macOS 26)
                         </button>
-                        <button class="hero-btn hero-btn-secondary" onclick="navigateTo('apps')">
-                            <i class="fa-solid fa-rocket"></i> Explore All Apps
+                        <button class="hero-btn hero-btn-secondary" onclick="navigateTo('shortcuts')">
+                            <i class="fa-solid fa-layer-group"></i> 11 Apple Shortcuts
                         </button>
                     </div>
                 </div>
@@ -1628,6 +1857,15 @@
                         <h3>iOS Apps</h3>
                         <p>Download LetsChat, Activity Monitor iOS, and my latest sideloadable iOS applications.</p>
                         <span class="card-link-hint">Browse iOS IPAs <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="nav-card" onclick="navigateTo('shortcuts')">
+                        <div class="card-icon-wrap" style="background: rgba(255, 45, 85, 0.12); color: var(--pink);">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3>Apple Shortcuts</h3>
+                        <p>Explore all 11 RoutineHub shortcuts including Control Centre++, Finder, Terminal, and Siri Ai.</p>
+                        <span class="card-link-hint" style="color: var(--pink);">Browse 11 Shortcuts <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
                     <div class="nav-card" onclick="navigateTo('altstore')">
@@ -1954,7 +2192,68 @@
             </div>
         </section>
 
-        <!-- 3. ALTSTORE SOURCE VIEW -->
+        <!-- 3. APPLE SHORTCUTS VIEW -->
+        <section id="view-shortcuts" class="page-view">
+            <div class="page-header">
+                <div class="page-pill" style="background: rgba(255, 45, 85, 0.12); color: var(--pink);">
+                    <i class="fa-solid fa-layer-group"></i> RoutineHub Creator Collection
+                </div>
+                <h1>Apple Shortcuts</h1>
+                <p>11 free iOS automation shortcuts published by <strong>iAnyFeature</strong> (formerly <code>@Leo73648</code>) on RoutineHub.</p>
+            </div>
+
+            <div class="container">
+                <!-- Creator Profile & Stats Card -->
+                <div class="creator-banner-card">
+                    <div class="creator-profile-left">
+                        <img class="creator-avatar" src="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj" alt="iAnyFeature RoutineHub Avatar">
+                        <div>
+                            <h2>
+                                iAnyFeature
+                                <span class="badge" style="font-size: 0.78rem;">@Leo73648</span>
+                            </h2>
+                            <p>
+                                "Leo73648 Had Renamed Into iAnyFeature — HELLO THERE I GOT SHORTCUT AND IOS APPS, JOIN MY DISCORD SERVER OR VIEW MY WEBSITE TO INSTALL MY APPS!"
+                            </p>
+                            <div class="creator-stats-row">
+                                <span class="stat-chip"><i class="fa-solid fa-layer-group" style="color: var(--pink);"></i> 11 Shortcuts</span>
+                                <span class="stat-chip"><i class="fa-solid fa-download" style="color: var(--primary);"></i> 1,341 Downloads</span>
+                                <span class="stat-chip"><i class="fa-solid fa-clock-rotate-left" style="color: var(--green);"></i> 13 Publishes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px; min-width: 210px; flex: 1; max-width: 250px;">
+                        <a href="https://routinehub.co/user/Leo73648" target="_blank" class="btn" style="padding: 12px 18px; font-size: 0.94rem;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> RoutineHub Profile
+                        </a>
+                        <a href="https://discord.gg/CTrH42fmrv" target="_blank" class="btn btn-dark" style="padding: 12px 18px; font-size: 0.94rem;">
+                            <i class="fa-brands fa-discord"></i> RoutineHub Discord
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Category Filter & Search Toolbar -->
+                <div class="shortcut-toolbar">
+                    <div class="filter-bar" style="margin-bottom: 0; justify-content: flex-start;">
+                        <button class="filter-pill active" data-shortcut-cat="all" onclick="filterShortcuts('all')">All (11)</button>
+                        <button class="filter-pill" data-shortcut-cat="control" onclick="filterShortcuts('control')">Device Control (4)</button>
+                        <button class="filter-pill" data-shortcut-cat="tools" onclick="filterShortcuts('tools')">Tools &amp; AI (5)</button>
+                        <button class="filter-pill" data-shortcut-cat="fun" onclick="filterShortcuts('fun')">Pranks &amp; Fun (2)</button>
+                    </div>
+
+                    <div class="shortcut-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="shortcut-search-input" placeholder="Search 11 shortcuts..." oninput="searchShortcuts(this.value)">
+                    </div>
+                </div>
+
+                <!-- Shortcuts Grid (Populated via JS) -->
+                <div class="shortcuts-grid" id="shortcuts-grid"></div>
+            </div>
+        </section>
+
+        <!-- 4. ALTSTORE SOURCE VIEW -->
         <section id="view-altstore" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(52, 199, 89, 0.12); color: var(--green);">
@@ -1988,7 +2287,7 @@
             </div>
         </section>
 
-        <!-- 4. GAME CONSOLE VIEW -->
+        <!-- 5. GAME CONSOLE VIEW -->
         <section id="view-games" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(175, 82, 222, 0.12); color: var(--purple);">
@@ -2030,14 +2329,14 @@
             </div>
         </section>
 
-        <!-- 5. HELP & GUIDES VIEW -->
+        <!-- 6. HELP & GUIDES VIEW -->
         <section id="view-help" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(255, 149, 0, 0.12); color: var(--orange);">
                     <i class="fa-solid fa-circle-question"></i> Documentation &amp; Support
                 </div>
                 <h1>Help &amp; Tutorials</h1>
-                <p>Everything you need to know to install and maintain iAnyFeature apps.</p>
+                <p>Everything you need to know to install and maintain iAnyFeature apps &amp; shortcuts.</p>
             </div>
 
             <div class="container" style="max-width: 860px;">
@@ -2183,7 +2482,7 @@
             </div>
         </section>
 
-        <!-- 6. PRODUCT COPYRIGHTS VIEW -->
+        <!-- 7. PRODUCT COPYRIGHTS VIEW -->
         <section id="view-copyrights" class="page-view">
             <div class="page-header">
                 <div class="page-pill"><i class="fa-solid fa-scale-balanced"></i> Legal &amp; Terms</div>
@@ -2221,7 +2520,7 @@
             </div>
         </section>
 
-        <!-- 7. RESPRING PORTAL VIEW -->
+        <!-- 8. RESPRING PORTAL VIEW -->
         <section id="view-respring" class="page-view">
             <div class="respring-wrapper">
                 <!-- Auth Card -->
@@ -2315,6 +2614,7 @@
         <div class="footer-links">
             <button onclick="navigateTo('home')">Home</button>
             <button onclick="navigateTo('apps')">My Apps</button>
+            <button onclick="navigateTo('shortcuts')">Apple Shortcuts</button>
             <button onclick="navigateTo('altstore')">AltStore Source</button>
             <button onclick="navigateTo('games')">Game Console</button>
             <button onclick="navigateTo('help')">Help &amp; Guides</button>
@@ -2325,8 +2625,198 @@
     </footer>
 
     <script>
+        /* ================= APPLE SHORTCUTS CATALOG (ROUTINEHUB) ================= */
+        // Replace `routinehubUrl` or `icloudUrl` with direct shortcut URLs anytime.
+        const shortcutsCatalog = [
+            {
+                name: "Control Centre++",
+                category: "control",
+                icon: "fa-solid fa-sliders",
+                gradient: "linear-gradient(135deg, #007aff, #5856d6)",
+                downloads: 384,
+                favorites: 2,
+                description: "Manage your iOS device toggles, connectivity, display, and quick system actions much faster from a single upgraded Control Centre shortcut.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Finder",
+                category: "tools",
+                icon: "fa-solid fa-folder-open",
+                gradient: "linear-gradient(135deg, #0a84ff, #30b0c7)",
+                downloads: 256,
+                favorites: 2,
+                description: "Browse, organize, inspect, and manage your iOS files and folders easily with a macOS Finder-inspired workflow inside Shortcuts.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "EveryControl",
+                category: "control",
+                icon: "fa-solid fa-toggle-on",
+                gradient: "linear-gradient(135deg, #34c759, #00c7be)",
+                downloads: 167,
+                favorites: 0,
+                description: "An all-in-one iOS control hub built so you can adjust device settings, hardware options, and everyday utilities effortlessly.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "HHS School Fights (Moo Virus)",
+                category: "fun",
+                icon: "fa-solid fa-cow",
+                gradient: "linear-gradient(135deg, #ff9500, #ff3b30)",
+                downloads: 129,
+                favorites: 0,
+                description: "Prank — The most original version of the classic “iOS Moo Virus” harmless prank shortcut. Pair with Moo Virus Removal to clean up.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Siri Ai",
+                category: "tools",
+                icon: "fa-solid fa-wand-magic-sparkles",
+                gradient: "linear-gradient(135deg, #af52de, #ff2d55)",
+                downloads: 99,
+                favorites: 0,
+                description: "Use Siri more easily on supported iOS devices with streamlined AI prompts and hands-free assistant actions.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Terminal",
+                category: "tools",
+                icon: "fa-solid fa-terminal",
+                gradient: "linear-gradient(135deg, #1c1c1e, #48484a)",
+                downloads: 99,
+                favorites: 0,
+                description: "A command-line style terminal prompt packed with built-in utility commands and system functions for your iOS device.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Device Moniter",
+                category: "control",
+                icon: "fa-solid fa-microchip",
+                gradient: "linear-gradient(135deg, #007aff, #00c7be)",
+                downloads: 72,
+                favorites: 0,
+                description: "Clean your device's RAM and run quick device health and memory utilities right from Apple Shortcuts.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Webpage Editor For SAfari",
+                category: "tools",
+                icon: "fa-brands fa-safari",
+                gradient: "linear-gradient(135deg, #007aff, #32ade6)",
+                downloads: 52,
+                favorites: 0,
+                description: "Inspect and live-edit text and page elements directly inside iOS Safari from the share sheet.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "Moo Virus Removal",
+                category: "fun",
+                icon: "fa-solid fa-shield-heart",
+                gradient: "linear-gradient(135deg, #30d158, #28a745)",
+                downloads: 34,
+                favorites: 0,
+                description: "Dedicated removal and cleanup shortcut created specifically to undo the Moo Virus (aka HHS School Fights) prank.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "R0spr0ng",
+                category: "control",
+                icon: "fa-solid fa-rotate",
+                gradient: "linear-gradient(135deg, #ff3b30, #ff2d55)",
+                downloads: 34,
+                favorites: 0,
+                description: "Quickly respring (restart SpringBoard) your iOS device without performing a full system reboot.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            },
+            {
+                name: "OSCh0ck",
+                category: "tools",
+                icon: "fa-solid fa-circle-info",
+                gradient: "linear-gradient(135deg, #5856d6, #af52de)",
+                downloads: 15,
+                favorites: 0,
+                description: "Quickly checks and displays your current iOS software version and system build details.",
+                routinehubUrl: "https://routinehub.co/user/Leo73648",
+                icloudUrl: ""
+            }
+        ];
+
+        let activeShortcutCat = 'all';
+        let activeShortcutQuery = '';
+
+        function renderShortcuts() {
+            const grid = document.getElementById('shortcuts-grid');
+            if (!grid) return;
+
+            const filtered = shortcutsCatalog.filter(item => {
+                const matchesCat = activeShortcutCat === 'all' || item.category === activeShortcutCat;
+                const q = activeShortcutQuery.toLowerCase().trim();
+                const matchesQuery = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border); color: var(--text-secondary);">
+                        <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 12px; color: var(--primary);"></i>
+                        <p style="margin: 0; font-size: 1.05rem; font-weight: 600;">No shortcuts matched your filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="shortcut-card">
+                    <div class="shortcut-card-top">
+                        <div class="shortcut-glyph" style="background: ${item.gradient};">
+                            <i class="${item.icon}"></i>
+                        </div>
+                        <div class="shortcut-metrics">
+                            <span title="RoutineHub Downloads"><i class="fa-solid fa-download" style="color: var(--primary);"></i> ${item.downloads}</span>
+                            ${item.favorites > 0 ? `<span title="Favorites"><i class="fa-solid fa-heart" style="color: var(--pink);"></i> ${item.favorites}</span>` : ''}
+                        </div>
+                    </div>
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="shortcut-actions">
+                        <a href="${item.routinehubUrl}" target="_blank" class="shortcut-btn">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Get Shortcut
+                        </a>
+                        ${item.icloudUrl ? `
+                            <a href="${item.icloudUrl}" target="_blank" class="shortcut-btn shortcut-btn-icloud" title="Direct iCloud Shortcut Link">
+                                <i class="fa-solid fa-cloud"></i> iCloud
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterShortcuts(category) {
+            activeShortcutCat = category;
+            document.querySelectorAll('[data-shortcut-cat]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-shortcut-cat') === category);
+            });
+            renderShortcuts();
+        }
+
+        function searchShortcuts(query) {
+            activeShortcutQuery = query;
+            renderShortcuts();
+        }
+
         /* ================= SPA ROUTING & NAVIGATION ================= */
-        const validPages = ['home', 'apps', 'altstore', 'games', 'help', 'copyrights', 'respring'];
+        const validPages = ['home', 'apps', 'shortcuts', 'altstore', 'games', 'help', 'copyrights', 'respring'];
 
         function navigateTo(pageId, closeDrawer = false) {
             if (!validPages.includes(pageId)) pageId = 'home';
@@ -2406,6 +2896,8 @@
             const savedTheme = localStorage.getItem('ianyfeature-theme');
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+            renderShortcuts();
 
             const initialHash = window.location.hash.replace('#', '');
             if (validPages.includes(initialHash)) {
