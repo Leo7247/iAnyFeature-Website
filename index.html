@@ -3,117 +3,2159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iAnyFeature - Home</title>
+    <title>iAnyFeature — Premium iOS Apps, Tweaks & Utilities</title>
     <link rel="icon" href="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root { --primary: #007aff; --bg: #f5f5f7; --card-bg: #ffffff; --text: #1d1d1f; }
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
-        
-        header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: fixed; top: 0; width: 100%; z-index: 997; box-shadow: 0 1px 0 rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; height: 80px; box-sizing: border-box; }
-        .logo { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.3rem; text-decoration: none; color: var(--text); }
-        .logo img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .menu-btn { background: none; border: none; font-size: 28px; cursor: pointer; color: var(--primary); padding: 0; }
-        
-        .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden; transition: 0.3s ease; z-index: 998; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-        .menu-overlay.open { opacity: 1; visibility: visible; }
-        
-        .nav-menu { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; box-shadow: -5px 0 30px rgba(0,0,0,0.15); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; z-index: 999; }
-        .nav-menu.open { right: 0; }
-        
-        .menu-header { height: 80px; padding: 0 24px; display: flex; justify-content: flex-end; align-items: center; border-bottom: 1px solid #f0f0f5; }
-        .close-btn { background: none; border: none; font-size: 28px; cursor: pointer; color: var(--primary); padding: 0; transition: 0.2s; }
-        
-        .nav-menu a { padding: 20px 24px; text-decoration: none; color: #1d1d1f; font-weight: 500; font-size: 1.1rem; border-bottom: 1px solid #f0f0f5; display: flex; align-items: center; gap: 16px; transition: background 0.2s; }
-        .nav-menu a:hover { background: #f9f9fb; }
-        .nav-menu a i { width: 24px; text-align: center; font-size: 1.2rem; }
-        .nav-menu a.danger-link { color: #ff3b30; }
-        .nav-menu a.danger-link i { color: #ff3b30; }
-        
-        .banner { margin-top: 80px; width: 100%; height: 350px; background: url('https://www.onecom.co.uk/hubfs/Mac%20Images/mac.png') center/cover no-repeat; display: flex; align-items: center; justify-content: center; position: relative; }
-        .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)); }
-        .banner-content { position: relative; z-index: 1; text-align: center; color: white; padding: 20px; }
-        .banner h1 { font-size: 3.5rem; margin: 0; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .banner p { font-size: 1.2rem; opacity: 0.9; margin-top: 10px; }
+    <!-- Firebase & EmailJS SDKs for Respring Portal -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .nav-card { background: var(--card-bg); border-radius: 20px; padding: 30px; text-align: center; text-decoration: none; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: 0.3s; display: block; border: 1px solid transparent; }
-        .nav-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 35px rgba(0,122,255,0.1); }
-        .nav-card i { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
-        .nav-card h3 { margin: 10px 0; font-size: 1.5rem; }
-        .nav-card p { color: #555; line-height: 1.5; font-size: 0.95rem; }
-        
-        footer { background: var(--card-bg); padding: 40px 20px; text-align: center; margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); }
-        .social-links { display: flex; justify-content: center; gap: 25px; font-size: 28px; }
-        .social-links a { color: #555; transition: 0.3s; }
-        .social-links a:hover { transform: scale(1.1); color: var(--primary); }
+    <style>
+        :root {
+            --primary: #007aff;
+            --primary-hover: #0062cc;
+            --green: #34c759;
+            --green-hover: #28a745;
+            --orange: #ff9500;
+            --purple: #af52de;
+            --red: #ff3b30;
+            --bg: #f5f5f7;
+            --bg-secondary: #fbfbfd;
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.82);
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #0a84ff;
+            --primary-hover: #409cff;
+            --green: #30d158;
+            --green-hover: #32d74b;
+            --orange: #ff9f0a;
+            --purple: #bf5af2;
+            --red: #ff453a;
+            --bg: #000000;
+            --bg-secondary: #1c1c1e;
+            --card-bg: #161618;
+            --header-bg: rgba(22, 22, 24, 0.82);
+            --text: #f5f5f7;
+            --text-secondary: #98989d;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* ================= HEADER & NAVIGATION ================= */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 997;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            height: 74px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(120, 120, 128, 0.1);
+            padding: 5px;
+            border-radius: 999px;
+        }
+
+        .desktop-nav button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .desktop-nav button:hover {
+            color: var(--text);
+        }
+
+        .desktop-nav button.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .desktop-nav button.danger-tab.active {
+            color: var(--red);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.06);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+            .desktop-nav {
+                display: none;
+            }
+            .menu-btn {
+                display: flex;
+            }
+        }
+
+        /* ================= SLIDE-OVER DRAWER ================= */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease;
+            z-index: 998;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -310px;
+            width: 300px;
+            height: 100vh;
+            background: var(--card-bg);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.2);
+            transition: right 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .nav-menu.open {
+            right: 0;
+        }
+
+        .menu-header {
+            min-height: 74px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 4px;
+        }
+
+        .nav-menu button.drawer-link {
+            width: 100%;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: left;
+            color: var(--text);
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-menu button.drawer-link:hover,
+        .nav-menu button.drawer-link.active {
+            background: rgba(0, 122, 255, 0.08);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-menu button.drawer-link i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+
+        .nav-menu button.drawer-link.danger-link {
+            color: var(--red);
+        }
+
+        /* ================= VIEW MANAGEMENT ================= */
+        main {
+            margin-top: 74px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-view {
+            display: none;
+            animation: viewFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            flex: 1;
+        }
+
+        .page-view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= SHARED CONTAINERS & HEADERS ================= */
+        .page-header {
+            text-align: center;
+            padding: 48px 20px 24px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .page-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.2px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin: 0;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+            margin: 16px auto 56px;
+            padding: 0 20px;
+        }
+
+        /* ================= HOME HERO BANNER ================= */
+        .banner {
+            width: 100%;
+            min-height: 410px;
+            background: url('https://www.onecom.co.uk/hubfs/Mac%20Images/mac.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 15, 30, 0.72), rgba(0, 55, 125, 0.65));
+            backdrop-filter: blur(2px);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #ffffff;
+            padding: 40px 20px;
+            max-width: 720px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(12px);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .banner h1 {
+            font-size: clamp(2.6rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            margin: 0;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .banner p {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            opacity: 0.92;
+            margin: 14px 0 28px;
+            line-height: 1.5;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .hero-btn-primary {
+            background: #ffffff;
+            color: #007aff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn-secondary {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* ================= BENTO GRID CARDS ================= */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .nav-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            text-align: left;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .nav-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-card p {
+            color: var(--text-secondary);
+            line-height: 1.55;
+            font-size: 0.96rem;
+            margin: 0 0 20px;
+            flex-grow: 1;
+        }
+
+        .card-link-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-card:hover .card-link-hint i {
+            transform: translateX(4px);
+        }
+
+        .card-link-hint i {
+            transition: transform 0.2s ease;
+        }
+
+        /* ================= APPS SHOWCASE CARDS ================= */
+        .app-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 34px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .app-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .app-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .app-identity {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .app-identity img {
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+            object-fit: cover;
+        }
+
+        .app-identity h2 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .badge {
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--primary);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .release-notes {
+            background: var(--bg-secondary);
+            padding: 24px 26px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .release-notes h3 {
+            margin: 0 0 12px;
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .release-notes ul {
+            margin: 0 0 18px;
+            padding-left: 20px;
+            line-height: 1.75;
+            color: var(--text);
+        }
+
+        .release-notes p {
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .release-notes a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .release-notes a:hover {
+            text-decoration: underline;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 190px;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.28);
+        }
+
+        .btn-alt {
+            background: var(--green);
+        }
+
+        .btn-alt:hover {
+            background: var(--green-hover);
+            box-shadow: 0 8px 20px rgba(52, 199, 89, 0.28);
+        }
+
+        .btn-dark {
+            background: #24292e;
+        }
+
+        [data-theme="dark"] .btn-dark {
+            background: #2c2c2e;
+            border: 1px solid var(--border);
+        }
+
+        .btn-dark:hover {
+            background: #1b1f23;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ================= ALTSTORE REPO CARD ================= */
+        .altstore-hero-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 48px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .altstore-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 24px;
+            background: rgba(52, 199, 89, 0.14);
+            color: var(--green);
+            font-size: 2.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .repo-copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin: 26px auto;
+            max-width: 560px;
+        }
+
+        .repo-copy-box code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* ================= GAME CONSOLE CARDS ================= */
+        .game-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 32px 26px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .game-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+        }
+
+        .game-card h3 {
+            margin: 6px 0 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .game-card p {
+            color: var(--text-secondary);
+            line-height: 1.55;
+            font-size: 0.95rem;
+            margin: 0 0 24px;
+            flex-grow: 1;
+        }
+
+        .play-btn {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 13px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .game-card:hover .play-btn {
+            background: var(--primary-hover);
+        }
+
+        /* ================= HELP & TUTORIALS ================= */
+        .guide-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 34px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .guide-card h2 {
+            margin: 0 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.45rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .step {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content h3 {
+            margin: 0 0 6px;
+            font-size: 1.08rem;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .step-content a,
+        .faq-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .step-content a:hover,
+        .faq-item a:hover {
+            text-decoration: underline;
+        }
+
+        .warning-box {
+            background: rgba(255, 149, 0, 0.12);
+            border-left: 4px solid var(--orange);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 0 0 24px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .warning-box i {
+            color: var(--orange);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* ================= PRODUCT COPYRIGHTS ================= */
+        .markdown-container {
+            background: var(--card-bg);
+            padding: 42px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+
+        .markdown-container h1 {
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-weight: 800;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .markdown-container h3 {
+            font-size: 1.25rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .markdown-container p {
+            margin: 0 0 16px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-container ul {
+            padding-left: 1.5rem;
+            margin: 0 0 18px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-container li {
+            margin-bottom: 10px;
+        }
+
+        .markdown-container strong {
+            color: var(--text);
+        }
+
+        /* ================= RESPRING PORTAL ================= */
+        .respring-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+        }
+
+        [data-theme="dark"] .respring-wrapper {
+            background: linear-gradient(-45deg, #1a1025, #111c33, #0f293a, #24132a);
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 34px;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+            width: 100%;
+            max-width: 390px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            color: #1c1c1e;
+        }
+
+        [data-theme="dark"] .portal-card {
+            background: rgba(28, 28, 30, 0.86);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+            color: #f5f5f7;
+        }
+
+        .portal-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .portal-subtitle {
+            font-size: 0.92rem;
+            color: #6e6e73;
+            margin: 0 0 22px;
+        }
+
+        [data-theme="dark"] .portal-subtitle {
+            color: #98989d;
+        }
+
+        .input-group {
+            position: relative;
+            margin: 14px 0;
+        }
+
+        .input-group i.field-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e93;
+        }
+
+        .portal-card input {
+            width: 100%;
+            padding: 14px 42px 14px 44px;
+            border: 1px solid rgba(120, 120, 128, 0.25);
+            border-radius: 13px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1c1c1e;
+            font-size: 1rem;
+            transition: 0.25s;
+        }
+
+        [data-theme="dark"] .portal-card input {
+            background: rgba(44, 44, 46, 0.9);
+            color: #f5f5f7;
+        }
+
+        .portal-card input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #8e8e93;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .portal-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 13px;
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-login { background: #007aff; box-shadow: 0 4px 14px rgba(0, 122, 255, 0.3); }
+        .btn-register { background: #34c759; box-shadow: 0 4px 14px rgba(52, 199, 89, 0.3); }
+        .btn-google { background: #db4437; box-shadow: 0 4px 14px rgba(219, 68, 55, 0.3); }
+        .btn-respring { background: #ff3b30; box-shadow: 0 4px 14px rgba(255, 59, 48, 0.35); }
+        .btn-logout { background: #8e8e93; }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 16px 0;
+            color: #8e8e93;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(120, 120, 128, 0.22);
+        }
+
+        .divider:not(:empty)::before { margin-right: 0.7em; }
+        .divider:not(:empty)::after { margin-left: 0.7em; }
+
+        .forgot-pass {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 11px;
+            display: none;
+        }
+
+        .msg-error {
+            background: rgba(255, 59, 48, 0.14);
+            color: #ff3b30;
+            display: block !important;
+        }
+
+        .msg-success {
+            background: rgba(52, 199, 89, 0.14);
+            color: #28a745;
+            display: block !important;
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(52, 199, 89, 0.14);
+            color: #28a745;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* ================= MODAL & TOAST ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1200;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-box h3 {
+            margin: 12px 0 8px;
+            font-size: 1.35rem;
+        }
+
+        .modal-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: rgba(28, 28, 30, 0.94);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1300;
+            opacity: 0;
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            font-size: 24px;
+        }
+
+        .social-links a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .footer-links button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .footer-links button:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .app-card, .guide-card, .markdown-container, .altstore-hero-card {
+                padding: 24px 20px;
+            }
+            .app-identity {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- ================= STICKY GLASS HEADER ================= -->
     <header>
-        <a href="index.html" class="logo"><img src="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj"> iAnyFeature</a>
-        <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+        <a class="logo" onclick="navigateTo('home')">
+            <img src="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj" alt="iAnyFeature Logo">
+            <span>iAnyFeature</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+            <button data-nav="home" class="active" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Home</button>
+            <button data-nav="apps" onclick="navigateTo('apps')"><i class="fa-solid fa-mobile-screen"></i> My Apps</button>
+            <button data-nav="altstore" onclick="navigateTo('altstore')"><i class="fa-solid fa-store"></i> AltStore</button>
+            <button data-nav="games" onclick="navigateTo('games')"><i class="fa-solid fa-gamepad"></i> Games</button>
+            <button data-nav="help" onclick="navigateTo('help')"><i class="fa-solid fa-circle-question"></i> Help</button>
+            <button data-nav="copyrights" onclick="navigateTo('copyrights')"><i class="fa-solid fa-copyright"></i> License</button>
+            <button data-nav="respring" class="danger-tab" onclick="navigateTo('respring')"><i class="fa-solid fa-power-off"></i> Respring</button>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Open Navigation Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </header>
 
+    <!-- ================= MOBILE SLIDE-OVER DRAWER ================= -->
     <div class="menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
-    <nav class="nav-menu" id="side-menu">
+    <nav class="nav-menu" id="side-menu" aria-label="Mobile Navigation">
         <div class="menu-header">
-            <button class="close-btn" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+            <span>Navigation</span>
+            <button class="close-btn" onclick="toggleMenu()" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="apps.html"><i class="fa-solid fa-mobile-screen"></i> My Apps</a>
-        <a href="altstore.html"><i class="fa-solid fa-store"></i> AltStore Source</a>
-        <a href="games.html"><i class="fa-solid fa-gamepad"></i> Game Console</a>
-        <a href="help.html"><i class="fa-solid fa-circle-question"></i> Help & Guides</a>
-        <a href="copyrights.html"><i class="fa-solid fa-copyright"></i> Product Copyrights</a>
-        <a href="respring.html" class="danger-link"><i class="fa-solid fa-power-off"></i> Respring Portal</a>
+        <button class="drawer-link active" data-nav="home" onclick="navigateTo('home', true)"><i class="fa-solid fa-house"></i> Home</button>
+        <button class="drawer-link" data-nav="apps" onclick="navigateTo('apps', true)"><i class="fa-solid fa-mobile-screen"></i> My Apps</button>
+        <button class="drawer-link" data-nav="altstore" onclick="navigateTo('altstore', true)"><i class="fa-solid fa-store"></i> AltStore Source</button>
+        <button class="drawer-link" data-nav="games" onclick="navigateTo('games', true)"><i class="fa-solid fa-gamepad"></i> Game Console</button>
+        <button class="drawer-link" data-nav="help" onclick="navigateTo('help', true)"><i class="fa-solid fa-circle-question"></i> Help & Guides</button>
+        <button class="drawer-link" data-nav="copyrights" onclick="navigateTo('copyrights', true)"><i class="fa-solid fa-copyright"></i> Product Copyrights</button>
+        <button class="drawer-link danger-link" data-nav="respring" onclick="navigateTo('respring', true)"><i class="fa-solid fa-power-off"></i> Respring Portal</button>
     </nav>
 
+    <!-- ================= MAIN SPA VIEWPORT ================= -->
+    <main>
 
-    <div class="banner">
-        <div class="banner-content">
-            <h1>iAnyFeature</h1>
-            <p>Premium iOS tweaks, apps, and utilities.</p>
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="page-view active">
+            <div class="banner">
+                <div class="banner-content">
+                    <div class="hero-badge"><i class="fa-brands fa-apple"></i> iOS Utilities • Sideload & AltStore</div>
+                    <h1>iAnyFeature</h1>
+                    <p>Premium iOS tweaks, apps, and utilities built for power users.</p>
+                    <div class="hero-cta-group">
+                        <button class="hero-btn hero-btn-primary" onclick="navigateTo('apps')">
+                            <i class="fa-solid fa-rocket"></i> Explore Apps
+                        </button>
+                        <button class="hero-btn hero-btn-secondary" onclick="navigateTo('altstore')">
+                            <i class="fa-solid fa-plus"></i> Add AltStore Source
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container" style="margin-top: 40px;">
+                <div class="bento-grid">
+                    <div class="nav-card" onclick="navigateTo('apps')">
+                        <div class="card-icon-wrap" style="background: rgba(0, 122, 255, 0.12); color: var(--primary);">
+                            <i class="fa-brands fa-app-store-ios"></i>
+                        </div>
+                        <h3>My Apps</h3>
+                        <p>Download LetsChat, Activity Monitor iOS, and my latest sideloadable applications.</p>
+                        <span class="card-link-hint">Browse IPAs <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="nav-card" onclick="navigateTo('altstore')">
+                        <div class="card-icon-wrap" style="background: rgba(52, 199, 89, 0.12); color: var(--green);">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h3>AltStore Repo</h3>
+                        <p>Add my official repository to AltStore for seamless one-tap automatic updates.</p>
+                        <span class="card-link-hint" style="color: var(--green);">Add Repository <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="nav-card" onclick="navigateTo('help')">
+                        <div class="card-icon-wrap" style="background: rgba(255, 149, 0, 0.12); color: var(--orange);">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3>Installation Guide</h3>
+                        <p>Step-by-step tutorials to install AltStore and sideload IPAs on Windows and Mac.</p>
+                        <span class="card-link-hint" style="color: var(--orange);">Read Tutorials <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="nav-card" onclick="navigateTo('games')">
+                        <div class="card-icon-wrap" style="background: rgba(175, 82, 222, 0.12); color: var(--purple);">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3>Game Console</h3>
+                        <p>Play interactive augmented reality experiences and classic web games in your browser.</p>
+                        <span class="card-link-hint" style="color: var(--purple);">Launch Arcade <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MY APPS VIEW -->
+        <section id="view-apps" class="page-view">
+            <div class="page-header">
+                <div class="page-pill"><i class="fa-brands fa-app-store-ios"></i> Official Releases</div>
+                <h1>My Apps</h1>
+                <p>Download direct IPA packages or add our AltStore source for automatic over-the-air updates.</p>
+            </div>
+
+            <div class="container">
+                <!-- LetsChat App Card -->
+                <div class="app-card">
+                    <div class="app-top-bar">
+                        <div class="app-identity">
+                            <img src="https://i.imgur.com/jrsS5mB.png" alt="LetsChat Icon">
+                            <div>
+                                <h2>LetsChat iOS</h2>
+                                <span class="badge"><i class="fa-solid fa-code-commit"></i> V4.3.0 (Build 43) Public Release</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="release-notes">
+                        <h3><i class="fa-solid fa-star" style="color: #ffcc00;"></i> New Features</h3>
+                        <ul>
+                            <li>Added Copyright Menu on Settings Page.</li>
+                            <li>Added "Contact Us" for contact information on Settings Page.</li>
+                            <li>Fixed various bugs on specific iOS versions.</li>
+                            <li>Performance improvements for newer devices.</li>
+                        </ul>
+                        <h3><i class="fa-solid fa-rocket" style="color: var(--orange);"></i> Expected Next Update</h3>
+                        <p style="margin: 0;">IDK! Stay tuned in the Discord for teasers.</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="https://raw.githubusercontent.com/Leo7247/iAnyFeature/refs/heads/main/LetsChat%204.3.0%20(43).ipa" class="btn">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download IPA
+                        </a>
+                        <a href="https://altdirect.app/?url=https://raw.githubusercontent.com/Leo7247/iAnyFeature/refs/heads/main/source.json" class="btn btn-alt">
+                            <i class="fa-solid fa-plus"></i> Add Source
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Activity Monitor App Card -->
+                <div class="app-card">
+                    <div class="app-top-bar">
+                        <div class="app-identity">
+                            <img src="https://github.com/user-attachments/assets/a3cb32c3-3691-40ee-a67d-68b8011b58e9" alt="Activity Monitor Icon">
+                            <div>
+                                <h2>Activity Monitor iOS</h2>
+                                <span class="badge"><i class="fa-solid fa-code-commit"></i> V11.00 (Build 1100)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="release-notes">
+                        <p style="margin-top: 0;">There Is A System Default App Called Activity Monitor, But Try To Think Someone Bring It Into iOS! This Project Is Just Doing This, Also More Useful!</p>
+                        <p style="font-size: 0.85rem;">
+                            <a href="https://github.com/Leo7247/Activity-Moniter/blob/main/LICENSE" target="_blank">© 2026 iAnyFeature, All Rights Reserved. Protected under Proprietary License.</a>
+                        </p>
+
+                        <h3><i class="fa-solid fa-star" style="color: #ffcc00;"></i> Features</h3>
+                        <ul>
+                            <li>Cleaning Device's Ram!</li>
+                            <li>Chart And Status For Ram, CPU, Processes, Disk And More!</li>
+                            <li>MobileGestalt Editor For Supported Devices! (A Gestalt Editor Like GestaltEdit)</li>
+                            <li>Background Clean Ram With Shortcuts!</li>
+                            <li>Also More Features! Keep An Eye On It!</li>
+                        </ul>
+
+                        <h3><i class="fa-solid fa-rocket" style="color: var(--orange);"></i> Future Plannings</h3>
+                        <ul>
+                            <li>Move MobileGestalt Tool Into Another App</li>
+                            <li>Add Ram, CPU And Disk Chart To Shortcuts</li>
+                            <li>Provide Pre-Configured Shortcut For Users</li>
+                            <li>Also More!</li>
+                        </ul>
+
+                        <p style="margin: 0; font-size: 0.9rem;">
+                            <strong>Special Thanks To:</strong><br>
+                            bl_sbx Exploit: <a href="https://github.com/hanakim3945/bl_sbx" target="_blank">hanakim3945</a> &nbsp;•&nbsp;
+                            bad_query Exploit: <a href="https://github.com/forcequitOS/bad_query" target="_blank">forcequitOS</a>
+                        </p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="https://github.com/Leo7247/Activity-Moniter/releases/download/AM-11.00/Activity.Moniter.11.00.ipa" class="btn">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download IPA
+                        </a>
+                        <a href="https://altdirect.app/?url=https://raw.githubusercontent.com/Leo7247/iAnyFeature/refs/heads/main/source.json" class="btn btn-alt">
+                            <i class="fa-solid fa-plus"></i> Add Source
+                        </a>
+                        <a href="https://github.com/Leo7247/Activity-Moniter/blob/main/README.md" target="_blank" class="btn btn-dark" style="min-width: 100%;">
+                            <i class="fa-brands fa-github"></i> View Repository
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ALTSTORE SOURCE VIEW -->
+        <section id="view-altstore" class="page-view">
+            <div class="page-header">
+                <div class="page-pill" style="background: rgba(52, 199, 89, 0.12); color: var(--green);">
+                    <i class="fa-solid fa-store"></i> Over-The-Air Updates
+                </div>
+                <h1>AltStore Repository</h1>
+                <p>Keep all iAnyFeature apps up to date automatically without re-downloading IPAs manually.</p>
+            </div>
+
+            <div class="container">
+                <div class="altstore-hero-card">
+                    <div class="altstore-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h2 style="margin: 0 0 14px; font-size: 1.85rem;">Official AltStore Repository</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.65; font-size: 1.05rem; margin: 0;">
+                        Skip the hassle of manual IPA installations! Add the official iAnyFeature source directly into your AltStore app. You will be able to download LetsChat and get automatic updates straight from your device without needing a computer every time.
+                    </p>
+
+                    <div class="repo-copy-box">
+                        <code id="repo-url">https://raw.githubusercontent.com/Leo7247/iAnyFeature/refs/heads/main/source.json</code>
+                        <button class="copy-btn" onclick="copyRepoUrl()">
+                            <i class="fa-regular fa-copy"></i> Copy URL
+                        </button>
+                    </div>
+
+                    <a href="https://altdirect.app/?url=https://raw.githubusercontent.com/Leo7247/iAnyFeature/refs/heads/main/source.json" class="btn btn-alt" style="max-width: 340px; margin: 0 auto; font-size: 1.1rem;">
+                        <i class="fa-solid fa-plus"></i> Add to AltStore Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GAME CONSOLE VIEW -->
+        <section id="view-games" class="page-view">
+            <div class="page-header">
+                <div class="page-pill" style="background: rgba(175, 82, 222, 0.12); color: var(--purple);">
+                    <i class="fa-solid fa-gamepad"></i> Web & AR Arcade
+                </div>
+                <h1>Game Console</h1>
+                <p>Explore and play my custom browser-based interactive games and AR experiences.</p>
+            </div>
+
+            <div class="container">
+                <div class="bento-grid">
+                    <a href="https://leo7247.github.io/microbit/" target="_blank" class="game-card">
+                        <div class="game-icon" style="background: rgba(255, 59, 48, 0.12); color: var(--red);">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <h3>Super Mario Runner AR</h3>
+                        <p>An interactive, augmented reality endless runner experience powered by micro:bit. Jump into the action!</p>
+                        <span class="play-btn"><i class="fa-solid fa-play"></i> Play Now</span>
+                    </a>
+
+                    <a href="https://leo7247.github.io/HandDraw/" target="_blank" class="game-card">
+                        <div class="game-icon" style="background: rgba(175, 82, 222, 0.12); color: var(--purple);">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                        </div>
+                        <h3>HandDraw AR</h3>
+                        <p>Unleash your creativity in augmented reality. Use your device's camera to draw directly in the air using hand tracking.</p>
+                        <span class="play-btn"><i class="fa-solid fa-play"></i> Play Now</span>
+                    </a>
+
+                    <a href="https://leo7247.github.io/Flappy_Bird-Online/" target="_blank" class="game-card">
+                        <div class="game-icon" style="background: rgba(255, 204, 0, 0.16); color: #e5b700;">
+                            <i class="fa-solid fa-kiwi-bird"></i>
+                        </div>
+                        <h3>Flappy Bird</h3>
+                        <p>The classic, frustratingly fun Flappy Bird game. Playable directly in your browser without needing to download anything.</p>
+                        <span class="play-btn"><i class="fa-solid fa-play"></i> Play Now</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HELP & GUIDES VIEW -->
+        <section id="view-help" class="page-view">
+            <div class="page-header">
+                <div class="page-pill" style="background: rgba(255, 149, 0, 0.12); color: var(--orange);">
+                    <i class="fa-solid fa-circle-question"></i> Documentation & Support
+                </div>
+                <h1>Help & Tutorials</h1>
+                <p>Everything you need to know to install and maintain iAnyFeature apps.</p>
+            </div>
+
+            <div class="container" style="max-width: 860px;">
+                <div class="guide-card">
+                    <h2><i class="fa-solid fa-laptop" style="color: var(--primary);"></i> 1. AltStore Initial Setup (Requires Computer)</h2>
+                    <p style="color: var(--text-secondary); margin: 0 0 20px;">To install our apps without jailbreaking, you first need AltStore. You will need a Windows or Mac computer for this initial step.</p>
+                    
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p><strong>Windows Users:</strong> You MUST download iTunes and iCloud directly from Apple's website. If you installed them from the Microsoft Store, uninstall them and download the direct installers.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Download AltServer</h3>
+                            <p>Go to <a href="https://altstore.io" target="_blank">altstore.io</a> on your computer and download the appropriate version for macOS or Windows.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Connect Your Device</h3>
+                            <p>Plug your iPhone or iPad into your computer. Make sure to tap "Trust this computer" on your device screen if prompted.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Install AltStore via AltServer</h3>
+                            <p>Open AltServer on your computer. Click the AltServer icon in your menu bar (Mac) or system tray (Windows), select "Install AltStore," and choose your device. Enter your Apple ID and password (used only to communicate with Apple's developer servers).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Trust the Developer</h3>
+                            <p>On your iOS device, go to <strong>Settings &gt; General &gt; VPN &amp; Device Management</strong>. Tap your Apple ID email and select "Trust". AltStore is now ready to use!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h2><i class="fa-solid fa-store" style="color: var(--green);"></i> 2. Adding the iAnyFeature Repository</h2>
+                    <p style="color: var(--text-secondary); margin: 0 0 20px;">Once AltStore is installed, add our official repository to get automatic app updates directly on your device.</p>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Open AltStore</h3>
+                            <p>Launch the AltStore app on your iPhone or iPad.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Navigate to Sources</h3>
+                            <p>Tap the <strong>Browse</strong> tab at the bottom, then tap the <strong>Sources</strong> button in the top left corner.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Add iAnyFeature</h3>
+                            <p>Tap the <strong>+</strong> icon, or simply visit our <a onclick="navigateTo('altstore')">AltStore Source page</a> on your device and tap the green "Add to AltStore" button. Our apps like LetsChat will now appear in your Browse tab.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h2><i class="fa-solid fa-file-arrow-down" style="color: var(--purple);"></i> 3. Manual IPA Sideloading (Alternative)</h2>
+                    <p style="color: var(--text-secondary); margin: 0 0 20px;">If you prefer not to use our repository, or if you are using an alternative signing service like Sideloadly or TrollStore, you can install the IPAs manually.</p>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Download the IPA</h3>
+                            <p>Visit the <a onclick="navigateTo('apps')">My Apps</a> page directly from your Safari browser and download the <code>.ipa</code> file to your device's Files app.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Share to Signing App</h3>
+                            <p>Open the Files app, tap the downloaded <code>.ipa</code> file, tap the Share icon, and select AltStore (or your preferred signing app) from the share sheet to begin installation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h2><i class="fa-solid fa-circle-exclamation" style="color: var(--red);"></i> Troubleshooting &amp; FAQ</h2>
+                    
+                    <div class="faq-item open">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Why do apps expire after 7 days?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            If you are using a standard free Apple ID, Apple limits sideloaded apps to a 7-day lifespan. You must refresh them via AltStore before they expire. Make sure AltServer is running on your computer on the same Wi-Fi network, and AltStore will attempt to refresh them automatically in the background.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Error: "Could not find AltServer"</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Ensure your computer is powered on, awake, and AltServer is running. Verify that your iOS device and computer are connected to the exact same Wi-Fi network. If issues persist, plug your device directly into the computer via USB to refresh.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>What is the Respring Portal?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            The <a onclick="navigateTo('respring')">Respring Portal</a> is an experimental utility meant for developers and advanced users to quickly restart the iOS SpringBoard (home screen) without fully rebooting the device. It utilizes a WebKit rendering loop. <strong>Use with caution.</strong>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>"Untrusted Enterprise Developer" Error</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            This occurs the first time you install an app via a new certificate. Go to Settings &gt; General &gt; VPN &amp; Device Management, tap the certificate name, and choose "Trust".
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PRODUCT COPYRIGHTS VIEW -->
+        <section id="view-copyrights" class="page-view">
+            <div class="page-header">
+                <div class="page-pill"><i class="fa-solid fa-scale-balanced"></i> Legal &amp; Terms</div>
+                <h1>Product Copyrights</h1>
+                <p>Proprietary software license and distribution terms for iAnyFeature repositories.</p>
+            </div>
+
+            <div class="container" style="max-width: 840px;">
+                <div class="markdown-container">
+                    <h1><i class="fa-solid fa-file-contract" style="color: var(--primary);"></i> LICENSE</h1>
+                    
+                    <p><strong>Copyright (c) 2026 iAnyFeature</strong><br>All rights reserved.</p>
+                    <p>This software and its associated source code are protected by copyright law and international treaties. Unauthorized use, reproduction, or distribution of this software, or any portion of it, is strictly prohibited.</p>
+                    <p>By accessing, viewing, or interacting with this repository, you agree to the following terms and conditions:</p>
+                    
+                    <h3>1. Prohibited Actions</h3>
+                    <p>You are strictly prohibited from performing the following actions:</p>
+                    <ul>
+                        <li><strong>External Duplication:</strong> Downloading, copying, cloning, or duplicating the source code or any part of this software outside of the official GitHub platform.</li>
+                        <li><strong>Modification:</strong> Modifying, altering, changing, tampering with, or creating derivative works based on this software or its source code.</li>
+                        <li><strong>Distribution:</strong> Redistributing, sharing, publishing, hosting, mirroring, or selling this software, its source code, or its compiled parts anywhere else, online or offline.</li>
+                    </ul>
+                    
+                    <h3>2. Permitted Use</h3>
+                    <ul>
+                        <li><strong>GitHub Interaction:</strong> You may view the source code, fork the repository within the GitHub platform for personal reference, and contribute to the original repository via Pull Requests, provided no code is taken outside of GitHub.</li>
+                    </ul>
+                    
+                    <h3>3. Termination</h3>
+                    <p>Any breach of this license automatically terminates your permission to view or interact with this software. The copyright holder reserves the right to take legal action or submit takedown notices (including DMCA notices) for any unauthorized distribution, modification, or external hosting of this software.</p>
+                    
+                    <h3>4. Disclaimer of Warranty</h3>
+                    <p style="font-size: 0.92rem; margin-bottom: 0;">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RESPRING PORTAL VIEW -->
+        <section id="view-respring" class="page-view">
+            <div class="respring-wrapper">
+                <!-- Auth Card -->
+                <div class="portal-card" id="auth-section">
+                    <h2><i class="fa-solid fa-shield-halved" style="color: #007aff;"></i> Secure Portal</h2>
+                    <p class="portal-subtitle">Authenticate to access the iOS SpringBoard utility</p>
+
+                    <form id="loginForm" onsubmit="event.preventDefault(); handleAuth('login');">
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope field-icon"></i>
+                            <input type="email" id="email" autocomplete="username" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <input type="password" id="password" autocomplete="current-password" placeholder="Password" required>
+                            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()" aria-label="Toggle Password Visibility">
+                                <i class="fa-regular fa-eye" id="pass-eye"></i>
+                            </button>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="portal-btn btn-login">
+                                <i class="fa-solid fa-right-to-bracket"></i> Login
+                            </button>
+                            <button type="button" class="portal-btn btn-register" onclick="handleAuth('register')">
+                                <i class="fa-solid fa-user-plus"></i> Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="divider">OR</div>
+                    
+                    <button type="button" class="portal-btn btn-google" onclick="handleGoogleAuth()">
+                        <i class="fa-brands fa-google"></i> Sign in with Google
+                    </button>
+
+                    <a class="forgot-pass" onclick="resetPassword()">Forgot Password?</a>
+                    <div id="message"></div>
+                </div>
+
+                <!-- Authenticated Dashboard Card -->
+                <div class="portal-card hidden" id="app-section">
+                    <div class="user-pill"><i class="fa-solid fa-circle-check"></i> <span id="verified-user-email">Session Active</span></div>
+                    <h2><i class="fa-solid fa-bolt" style="color: #ffcc00;"></i> Dashboard</h2>
+                    <p class="portal-subtitle" style="margin-bottom: 24px;">Your device session is verified. Use with caution on iOS WebKit.</p>
+                    <div class="btn-group">
+                        <button onclick="openRespringModal()" class="portal-btn btn-respring">
+                            <i class="fa-solid fa-rotate"></i> Trigger iOS Respring
+                        </button>
+                        <button onclick="logout()" class="portal-btn btn-logout">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Respring Execution Frame -->
+    <iframe id="frame" style="width: 1px; height: 1px; border: none; position: fixed; bottom: 0; left: 0; pointer-events: none;" sandbox="allow-forms allow-modals allow-scripts allow-same-origin"></iframe>
+
+    <!-- Respring Confirmation Modal -->
+    <div class="modal-backdrop" id="respring-modal">
+        <div class="modal-box">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 59, 48, 0.14); color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3>Confirm iOS Respring?</h3>
+            <p>This launches an intensive WebKit memory &amp; 3D backdrop-filter loop designed to restart iOS SpringBoard. Unsaved browser state will be lost.</p>
+            <div class="modal-actions">
+                <button class="btn btn-dark" style="min-width: 0;" onclick="closeRespringModal()">Cancel</button>
+                <button class="btn" style="background: var(--red); min-width: 0;" onclick="confirmAndTriggerRespring()">Execute</button>
+            </div>
         </div>
     </div>
 
-    <div class="container">
-        <a href="apps.html" class="nav-card">
-            <i class="fa-brands fa-app-store-ios"></i>
-            <h3>My Apps</h3>
-            <p>Download LetsChat and my latest iOS applications.</p>
-        </a>
-        <a href="altstore.html" class="nav-card">
-            <i class="fa-solid fa-cubes" style="color: #34c759;"></i>
-            <h3>AltStore Repo</h3>
-            <p>Add my source to AltStore for automatic updates.</p>
-        </a>
-        <a href="help.html" class="nav-card">
-            <i class="fa-solid fa-book-open" style="color: #ff9500;"></i>
-            <h3>Installation Guide</h3>
-            <p>Learn how to sideload IPAs on Windows and Mac.</p>
-        </a>
-        <a href="games.html" class="nav-card">
-            <i class="fa-solid fa-gamepad" style="color: #af52de;"></i>
-            <h3>Game Console</h3>
-            <p>Play interactive AR experiences and classic web games.</p>
-        </a>
+    <!-- Floating Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check" style="color: #34c759;"></i>
+        <span id="toast-text">Copied to clipboard!</span>
     </div>
 
+    <!-- ================= UNIFIED FOOTER ================= -->
     <footer>
         <div class="social-links">
-            <a href="https://x.com/LeoLam1169458" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://discord.gg/vfAfChYeCc" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
-            <a href="letschat://invite?type=group&id=0Pwwaeo1CJWj9TTzwrN5" title="LetsChat" target="_blank"><i class="fa-solid fa-comment-dots"></i></a>
-            <a href="https://github.com/Leo7247/iAnyFeature" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://x.com/LeoLam1169458" target="_blank" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://discord.gg/vfAfChYeCc" target="_blank" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="letschat://invite?type=group&id=0Pwwaeo1CJWj9TTzwrN5" target="_blank" title="LetsChat" aria-label="LetsChat"><i class="fa-solid fa-comment-dots"></i></a>
+            <a href="https://github.com/Leo7247/iAnyFeature" target="_blank" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
-        <p style="color: #8e8e93; font-size: 0.9rem; margin-top: 20px;">© 2026 iAnyFeature. All rights reserved.</p>
+        <div class="footer-links">
+            <button onclick="navigateTo('home')">Home</button>
+            <button onclick="navigateTo('apps')">My Apps</button>
+            <button onclick="navigateTo('altstore')">AltStore Source</button>
+            <button onclick="navigateTo('games')">Game Console</button>
+            <button onclick="navigateTo('help')">Help &amp; Guides</button>
+            <button onclick="navigateTo('copyrights')">Copyrights</button>
+            <button onclick="navigateTo('respring')">Respring Portal</button>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 18px 0 0;">© 2026 iAnyFeature. All rights reserved.</p>
     </footer>
 
     <script>
-        function toggleMenu() { 
-            document.getElementById('side-menu').classList.toggle('open'); 
+        /* ================= SPA ROUTING & NAVIGATION ================= */
+        const validPages = ['home', 'apps', 'altstore', 'games', 'help', 'copyrights', 'respring'];
+
+        function navigateTo(pageId, closeDrawer = false) {
+            if (!validPages.includes(pageId)) pageId = 'home';
+
+            // Update views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.toggle('active', view.id === `view-${pageId}`);
+            });
+
+            // Update active nav states (desktop + mobile)
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
+            });
+
+            // Sync URL hash without page jump
+            if (window.location.hash !== `#${pageId}`) {
+                history.pushState(null, '', `#${pageId}`);
+            }
+
+            if (closeDrawer) {
+                document.getElementById('side-menu').classList.remove('open');
+                document.getElementById('menu-overlay').classList.remove('open');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.replace('#', '');
+            navigateTo(validPages.includes(hash) ? hash : 'home');
+        });
+
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
             document.getElementById('menu-overlay').classList.toggle('open');
+        }
+
+        /* ================= THEME MANAGEMENT ================= */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const icon = document.querySelector('#theme-toggle i');
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            localStorage.setItem('ianyfeature-theme', theme);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            showToast(`Switched to ${next.charAt(0).toUpperCase() + next.slice(1)} Mode`);
+        }
+
+        // Initialize Theme & Route on Load
+        (function initApp() {
+            const savedTheme = localStorage.getItem('ianyfeature-theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+            const initialHash = window.location.hash.replace('#', '');
+            if (validPages.includes(initialHash)) {
+                navigateTo(initialHash);
+            }
+        })();
+
+        /* ================= TOAST & UTILITIES ================= */
+        let toastTimer;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function copyRepoUrl() {
+            const url = document.getElementById('repo-url').innerText;
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('AltStore Repo URL copied!');
+            }).catch(() => {
+                showToast('Unable to copy automatically.');
+            });
+        }
+
+        function toggleFaq(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password');
+            const eye = document.getElementById('pass-eye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                eye.className = 'fa-regular fa-eye';
+            }
+        }
+
+        /* ================= FIREBASE & RESPRING PORTAL ================= */
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkjcjiwBh1dmEUektJhCHE2nRwjhtCeP4",
+            authDomain: "ianyfeature.firebaseapp.com",
+            projectId: "ianyfeature",
+            storageBucket: "ianyfeature.firebasestorage.app",
+            messagingSenderId: "1007093442879",
+            appId: "1:1007093442879:web:2a3808db49b2f13f008b8a",
+            measurementId: "G-W8CLLBGVMZ"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+        emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+        const emailjsServiceID = "service_jn8hk3h";
+        const emailjsTemplateID = "YOUR_EMAILJS_TEMPLATE_ID";
+
+        const showMsg = (msg, type) => {
+            const el = document.getElementById('message');
+            el.innerText = msg;
+            el.className = type === 'error' ? 'msg-error' : 'msg-success';
+        };
+
+        const toggleUI = (isLoggedIn, email = '') => {
+            document.getElementById('auth-section').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('app-section').classList.toggle('hidden', !isLoggedIn);
+            if (isLoggedIn && email) {
+                document.getElementById('verified-user-email').innerText = email;
+            }
+        };
+
+        auth.onAuthStateChanged(user => {
+            if (user && (user.emailVerified || user.providerData.some(p => p.providerId === 'google.com'))) {
+                toggleUI(true, user.email || 'Verified Session');
+            } else {
+                toggleUI(false);
+            }
+        });
+
+        async function handleAuth(action) {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (!email || !password) return showMsg("Please enter email and password.", "error");
+
+            try {
+                if (action === 'register') {
+                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                    await userCredential.user.sendEmailVerification();
+                    showMsg("Registration successful! Check your email to verify your account.", "success");
+                    emailjs.send(emailjsServiceID, emailjsTemplateID, { user_email: email });
+                } else {
+                    const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                    if (!userCredential.user.emailVerified) {
+                        showMsg("Please verify your email first. Check your inbox.", "error");
+                        auth.signOut();
+                    }
+                }
+            } catch (error) {
+                showMsg(error.message.replace('Firebase:', '').trim(), "error");
+            }
+        }
+
+        async function handleGoogleAuth() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            try {
+                await auth.signInWithPopup(provider);
+                showMsg("Successfully signed in with Google!", "success");
+            } catch (error) {
+                showMsg(error.message.replace('Firebase:', '').trim(), "error");
+            }
+        }
+
+        async function resetPassword() {
+            const email = document.getElementById('email').value;
+            if (!email) return showMsg("Please enter your email address in the field above to reset your password.", "error");
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showMsg("Password reset email sent! Please check your inbox.", "success");
+            } catch (error) {
+                showMsg(error.message.replace('Firebase:', '').trim(), "error");
+            }
+        }
+
+        function logout() {
+            auth.signOut();
+            showToast("Logged out of Respring Portal");
+        }
+
+        function openRespringModal() {
+            document.getElementById('respring-modal').classList.add('open');
+        }
+
+        function closeRespringModal() {
+            document.getElementById('respring-modal').classList.remove('open');
+        }
+
+        function confirmAndTriggerRespring() {
+            closeRespringModal();
+            triggerRespring();
+        }
+
+        function triggerRespring() {
+            const frame = document.getElementById('frame');
+            const respringScript = `
+                <html>
+                <body>
+                    <script>
+                        const container = document.createElement('div');
+                        container.style.cssText = 'perspective: 1px; perspective-origin: 9999999% 9999999%;';
+                        document.body.appendChild(container);
+                        
+                        for (let i = 0; i < 500; i++) {
+                            let d = document.createElement('div');
+                            d.style.cssText = 'position: absolute; width: 100vw; height: 100vh; backdrop-filter: blur(100px); -webkit-backdrop-filter: blur(100px); transform: translate3d(100000px, 100000px, ' + i + 'px) rotateY(90deg);';
+                            container.appendChild(d);
+                        }
+                        
+                        setInterval(() => {
+                            navigator.share({ title: 'R', text: 'R'.repeat(100000) }).catch(() => {});
+                            let x = new Uint8Array(1024 * 1024 * 10);
+                            crypto.getRandomValues(x);
+                        }, 0);
+                    <\/script>
+                </body>
+                </html>
+            `;
+            frame.srcdoc = respringScript;
         }
     </script>
 </body>
