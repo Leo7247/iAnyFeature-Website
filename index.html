@@ -918,7 +918,7 @@
 
         .creator-stats-row {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
             margin-top: 12px;
         }
@@ -934,6 +934,44 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .sync-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: rgba(52, 199, 89, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(52, 199, 89, 0.25);
+        }
+
+        .sync-status-pill.syncing {
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--primary);
+            border-color: rgba(0, 122, 255, 0.25);
+        }
+
+        .sync-status-pill.offline {
+            background: rgba(255, 149, 0, 0.12);
+            color: var(--orange);
+            border-color: rgba(255, 149, 0, 0.25);
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
         }
 
         .shortcut-toolbar {
@@ -1832,7 +1870,7 @@
                             <i class="fa-solid fa-wand-magic-sparkles"></i> New: PureMac (macOS 26)
                         </button>
                         <button class="hero-btn hero-btn-secondary" onclick="navigateTo('shortcuts')">
-                            <i class="fa-solid fa-layer-group"></i> 11 Apple Shortcuts
+                            <i class="fa-solid fa-layer-group"></i> <span id="home-shortcut-cta-count">11</span> Apple Shortcuts
                         </button>
                     </div>
                 </div>
@@ -1864,8 +1902,8 @@
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
                         <h3>Apple Shortcuts</h3>
-                        <p>Explore all 11 RoutineHub shortcuts including Control Centre++, Finder, Terminal, and Siri Ai.</p>
-                        <span class="card-link-hint" style="color: var(--pink);">Browse 11 Shortcuts <i class="fa-solid fa-arrow-right"></i></span>
+                        <p>Live-synced RoutineHub collection including Control Centre++, Finder, Terminal, and Siri Ai.</p>
+                        <span class="card-link-hint" style="color: var(--pink);">Browse <span id="bento-shortcut-count">11</span> Shortcuts <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
                     <div class="nav-card" onclick="navigateTo('altstore')">
@@ -2192,39 +2230,46 @@
             </div>
         </section>
 
-        <!-- 3. APPLE SHORTCUTS VIEW -->
+        <!-- 3. APPLE SHORTCUTS VIEW (LIVE-SYNCED WITH ROUTINEHUB) -->
         <section id="view-shortcuts" class="page-view">
             <div class="page-header">
                 <div class="page-pill" style="background: rgba(255, 45, 85, 0.12); color: var(--pink);">
-                    <i class="fa-solid fa-layer-group"></i> RoutineHub Creator Collection
+                    <i class="fa-solid fa-layer-group"></i> RoutineHub Live Sync
                 </div>
                 <h1>Apple Shortcuts</h1>
-                <p>11 free iOS automation shortcuts published by <strong>iAnyFeature</strong> (formerly <code>@Leo73648</code>) on RoutineHub.</p>
+                <p><span id="header-shortcut-count">11</span> free iOS automation shortcuts published by <strong>iAnyFeature</strong> (<code>@Leo73648</code>) on RoutineHub.</p>
             </div>
 
             <div class="container">
-                <!-- Creator Profile & Stats Card -->
+                <!-- Creator Profile & Live Sync Status Card -->
                 <div class="creator-banner-card">
                     <div class="creator-profile-left">
-                        <img class="creator-avatar" src="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj" alt="iAnyFeature RoutineHub Avatar">
+                        <img class="creator-avatar" id="rh-avatar" src="https://yt3.ggpht.com/UiGTFSl6HLYxGQwsIubau4zxrOlIjlNdLDFJJ_3XTY-Tje0NUBTXGcMb8W2P5Vb2OzOMytFK5Q=s108-c-k-c0x00ffffff-no-rj" alt="iAnyFeature RoutineHub Avatar">
                         <div>
                             <h2>
-                                iAnyFeature
+                                <span>iAnyFeature</span>
                                 <span class="badge" style="font-size: 0.78rem;">@Leo73648</span>
+                                <span class="sync-status-pill" id="rh-sync-status">
+                                    <span class="sync-dot"></span>
+                                    <span id="rh-sync-text">Synced with RoutineHub</span>
+                                </span>
                             </h2>
-                            <p>
+                            <p id="rh-bio">
                                 "Leo73648 Had Renamed Into iAnyFeature — HELLO THERE I GOT SHORTCUT AND IOS APPS, JOIN MY DISCORD SERVER OR VIEW MY WEBSITE TO INSTALL MY APPS!"
                             </p>
                             <div class="creator-stats-row">
-                                <span class="stat-chip"><i class="fa-solid fa-layer-group" style="color: var(--pink);"></i> 11 Shortcuts</span>
-                                <span class="stat-chip"><i class="fa-solid fa-download" style="color: var(--primary);"></i> 1,341 Downloads</span>
-                                <span class="stat-chip"><i class="fa-solid fa-clock-rotate-left" style="color: var(--green);"></i> 13 Publishes</span>
+                                <span class="stat-chip"><i class="fa-solid fa-layer-group" style="color: var(--pink);"></i> <span id="rh-stat-shortcuts">11</span> Shortcuts</span>
+                                <span class="stat-chip"><i class="fa-solid fa-download" style="color: var(--primary);"></i> <span id="rh-stat-downloads">1,341</span> Downloads</span>
+                                <span class="stat-chip"><i class="fa-solid fa-clock-rotate-left" style="color: var(--green);"></i> <span id="rh-stat-publishes">13</span> Publishes</span>
                             </div>
                         </div>
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 10px; min-width: 210px; flex: 1; max-width: 250px;">
-                        <a href="https://routinehub.co/user/Leo73648" target="_blank" class="btn" style="padding: 12px 18px; font-size: 0.94rem;">
+                        <button type="button" id="rh-sync-btn" onclick="syncRoutineHubData(true)" class="btn" style="padding: 12px 18px; font-size: 0.94rem;">
+                            <i class="fa-solid fa-arrows-rotate" id="rh-sync-icon"></i> Sync Now
+                        </button>
+                        <a href="https://routinehub.co/user/Leo73648" target="_blank" class="btn btn-alt" style="padding: 12px 18px; font-size: 0.94rem;">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> RoutineHub Profile
                         </a>
                         <a href="https://discord.gg/CTrH42fmrv" target="_blank" class="btn btn-dark" style="padding: 12px 18px; font-size: 0.94rem;">
@@ -2236,19 +2281,19 @@
                 <!-- Category Filter & Search Toolbar -->
                 <div class="shortcut-toolbar">
                     <div class="filter-bar" style="margin-bottom: 0; justify-content: flex-start;">
-                        <button class="filter-pill active" data-shortcut-cat="all" onclick="filterShortcuts('all')">All (11)</button>
-                        <button class="filter-pill" data-shortcut-cat="control" onclick="filterShortcuts('control')">Device Control (4)</button>
-                        <button class="filter-pill" data-shortcut-cat="tools" onclick="filterShortcuts('tools')">Tools &amp; AI (5)</button>
-                        <button class="filter-pill" data-shortcut-cat="fun" onclick="filterShortcuts('fun')">Pranks &amp; Fun (2)</button>
+                        <button class="filter-pill active" data-shortcut-cat="all" onclick="filterShortcuts('all')">All (<span id="cat-count-all">11</span>)</button>
+                        <button class="filter-pill" data-shortcut-cat="control" onclick="filterShortcuts('control')">Device Control (<span id="cat-count-control">4</span>)</button>
+                        <button class="filter-pill" data-shortcut-cat="tools" onclick="filterShortcuts('tools')">Tools &amp; AI (<span id="cat-count-tools">5</span>)</button>
+                        <button class="filter-pill" data-shortcut-cat="fun" onclick="filterShortcuts('fun')">Pranks &amp; Fun (<span id="cat-count-fun">2</span>)</button>
                     </div>
 
                     <div class="shortcut-search-wrap">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="shortcut-search-input" placeholder="Search 11 shortcuts..." oninput="searchShortcuts(this.value)">
+                        <input type="text" id="shortcut-search-input" placeholder="Search shortcuts..." oninput="searchShortcuts(this.value)">
                     </div>
                 </div>
 
-                <!-- Shortcuts Grid (Populated via JS) -->
+                <!-- Shortcuts Grid (Populated & Live-Synced via JS) -->
                 <div class="shortcuts-grid" id="shortcuts-grid"></div>
             </div>
         </section>
@@ -2625,134 +2670,396 @@
     </footer>
 
     <script>
-        /* ================= APPLE SHORTCUTS CATALOG (ROUTINEHUB) ================= */
-        // Replace `routinehubUrl` or `icloudUrl` with direct shortcut URLs anytime.
-        const shortcutsCatalog = [
-            {
-                name: "Control Centre++",
+        /* ================= LIVE ROUTINEHUB SYNC & SHORTCUTS CATALOG ================= */
+        const ROUTINEHUB_PROFILE_URL = "https://routinehub.co/user/Leo73648";
+        const ROUTINEHUB_CACHE_KEY = "ianyfeature-routinehub-sync-v1";
+        const ROUTINEHUB_CACHE_TTL_MS = 15 * 60 * 1000; // Auto-refresh every 15 minutes
+
+        // Custom icons, gradients, categories, and optional iCloud direct links mapped by normalized title
+        const shortcutStylePresets = {
+            "control centre++": {
                 category: "control",
                 icon: "fa-solid fa-sliders",
                 gradient: "linear-gradient(135deg, #007aff, #5856d6)",
-                downloads: 384,
-                favorites: 2,
-                description: "Manage your iOS device toggles, connectivity, display, and quick system actions much faster from a single upgraded Control Centre shortcut.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Manage your iOS device toggles, connectivity, display, and quick system actions much faster from a single upgraded Control Centre shortcut."
             },
-            {
-                name: "Finder",
+            "finder": {
                 category: "tools",
                 icon: "fa-solid fa-folder-open",
                 gradient: "linear-gradient(135deg, #0a84ff, #30b0c7)",
-                downloads: 256,
-                favorites: 2,
-                description: "Browse, organize, inspect, and manage your iOS files and folders easily with a macOS Finder-inspired workflow inside Shortcuts.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Browse, organize, inspect, and manage your iOS files and folders easily with a macOS Finder-inspired workflow inside Shortcuts."
             },
-            {
-                name: "EveryControl",
+            "everycontrol": {
                 category: "control",
                 icon: "fa-solid fa-toggle-on",
                 gradient: "linear-gradient(135deg, #34c759, #00c7be)",
-                downloads: 167,
-                favorites: 0,
-                description: "An all-in-one iOS control hub built so you can adjust device settings, hardware options, and everyday utilities effortlessly.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "An all-in-one iOS control hub built so you can adjust device settings, hardware options, and everyday utilities effortlessly."
             },
-            {
-                name: "HHS School Fights (Moo Virus)",
+            "hhs school fights (moo virus)": {
                 category: "fun",
                 icon: "fa-solid fa-cow",
                 gradient: "linear-gradient(135deg, #ff9500, #ff3b30)",
-                downloads: 129,
-                favorites: 0,
-                description: "Prank — The most original version of the classic “iOS Moo Virus” harmless prank shortcut. Pair with Moo Virus Removal to clean up.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Prank — The most original version of the classic “iOS Moo Virus” harmless prank shortcut. Pair with Moo Virus Removal to clean up."
             },
-            {
-                name: "Siri Ai",
+            "siri ai": {
                 category: "tools",
                 icon: "fa-solid fa-wand-magic-sparkles",
                 gradient: "linear-gradient(135deg, #af52de, #ff2d55)",
-                downloads: 99,
-                favorites: 0,
-                description: "Use Siri more easily on supported iOS devices with streamlined AI prompts and hands-free assistant actions.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Use Siri more easily on supported iOS devices with streamlined AI prompts and hands-free assistant actions."
             },
-            {
-                name: "Terminal",
+            "terminal": {
                 category: "tools",
                 icon: "fa-solid fa-terminal",
                 gradient: "linear-gradient(135deg, #1c1c1e, #48484a)",
-                downloads: 99,
-                favorites: 0,
-                description: "A command-line style terminal prompt packed with built-in utility commands and system functions for your iOS device.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "A command-line style terminal prompt packed with built-in utility commands and system functions for your iOS device."
             },
-            {
-                name: "Device Moniter",
+            "device moniter": {
                 category: "control",
                 icon: "fa-solid fa-microchip",
                 gradient: "linear-gradient(135deg, #007aff, #00c7be)",
-                downloads: 72,
-                favorites: 0,
-                description: "Clean your device's RAM and run quick device health and memory utilities right from Apple Shortcuts.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Clean your device's RAM and run quick device health and memory utilities right from Apple Shortcuts."
             },
-            {
-                name: "Webpage Editor For SAfari",
+            "webpage editor for safari": {
                 category: "tools",
                 icon: "fa-brands fa-safari",
                 gradient: "linear-gradient(135deg, #007aff, #32ade6)",
-                downloads: 52,
-                favorites: 0,
-                description: "Inspect and live-edit text and page elements directly inside iOS Safari from the share sheet.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Inspect and live-edit text and page elements directly inside iOS Safari from the share sheet."
             },
-            {
-                name: "Moo Virus Removal",
+            "moo virus removal": {
                 category: "fun",
                 icon: "fa-solid fa-shield-heart",
                 gradient: "linear-gradient(135deg, #30d158, #28a745)",
-                downloads: 34,
-                favorites: 0,
-                description: "Dedicated removal and cleanup shortcut created specifically to undo the Moo Virus (aka HHS School Fights) prank.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Dedicated removal and cleanup shortcut created specifically to undo the Moo Virus (aka HHS School Fights) prank."
             },
-            {
-                name: "R0spr0ng",
+            "r0spr0ng": {
                 category: "control",
                 icon: "fa-solid fa-rotate",
                 gradient: "linear-gradient(135deg, #ff3b30, #ff2d55)",
-                downloads: 34,
-                favorites: 0,
-                description: "Quickly respring (restart SpringBoard) your iOS device without performing a full system reboot.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Quickly respring (restart SpringBoard) your iOS device without performing a full system reboot."
             },
-            {
-                name: "OSCh0ck",
+            "osch0ck": {
                 category: "tools",
                 icon: "fa-solid fa-circle-info",
                 gradient: "linear-gradient(135deg, #5856d6, #af52de)",
-                downloads: 15,
-                favorites: 0,
-                description: "Quickly checks and displays your current iOS software version and system build details.",
-                routinehubUrl: "https://routinehub.co/user/Leo73648",
-                icloudUrl: ""
+                longDescription: "Quickly checks and displays your current iOS software version and system build details."
             }
-        ];
+        };
 
+        // Built-in fallback dataset (instant render before live RoutineHub sync completes)
+        const fallbackRoutineHubState = {
+            stats: {
+                shortcutsCount: 11,
+                totalDownloads: 1341,
+                publishesLastYear: 13
+            },
+            bio: "\"Leo73648 Had Renamed Into iAnyFeature — HELLO THERE I GOT SHORTCUT AND IOS APPS, JOIN MY DISCORD SERVER OR VIEW MY WEBSITE TO INSTALL MY APPS!\"",
+            avatarUrl: "",
+            shortcuts: [
+                { name: "Control Centre++", downloads: 384, favorites: 2, description: "This shortcut help you manage your device easier.", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Finder", downloads: 256, favorites: 2, description: "Manage Your Files Easily", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "EveryControl", downloads: 167, favorites: 0, description: "EveryControl is a shortcut that it can make you can easily manage your iOS device.", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "HHS School Fights (Moo Virus)", downloads: 129, favorites: 0, description: "Prank — The most original one of the “iOS Moo Virus”", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Siri Ai", downloads: 99, favorites: 0, description: "Use your siri easily on supported devices!", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Terminal", downloads: 99, favorites: 0, description: "A terminal prompt with lots of functions in it for your iOS device.", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Device Moniter", downloads: 72, favorites: 0, description: "Cleaning Your Device’s Ram Or Else!", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Webpage Editor For SAfari", downloads: 52, favorites: 0, description: "Edit webpages for iOS safari.", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "Moo Virus Removal", downloads: 34, favorites: 0, description: "A removal shortcut for the Moo Virus (aka HHS School Flights)", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "R0spr0ng", downloads: 34, favorites: 0, description: "Resprng your ios device.", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" },
+                { name: "OSCh0ck", downloads: 15, favorites: 0, description: "Checks You iOS Version", routinehubUrl: ROUTINEHUB_PROFILE_URL, icloudUrl: "" }
+            ]
+        };
+
+        let shortcutsCatalog = [];
         let activeShortcutCat = 'all';
         let activeShortcutQuery = '';
+
+        function inferShortcutStyle(name, rawDescription) {
+            const key = name.toLowerCase().trim();
+            if (shortcutStylePresets[key]) {
+                return {
+                    ...shortcutStylePresets[key],
+                    displayDescription: shortcutStylePresets[key].longDescription || rawDescription
+                };
+            }
+
+            // Smart auto-classification for any new shortcuts you publish on RoutineHub
+            const text = `${key} ${(rawDescription || '').toLowerCase()}`;
+            if (/(prank|virus|meme|troll|joke|fun|game)/.test(text)) {
+                return {
+                    category: "fun",
+                    icon: "fa-solid fa-face-laugh-wink",
+                    gradient: "linear-gradient(135deg, #ff9500, #ff2d55)",
+                    displayDescription: rawDescription || "Published on RoutineHub by iAnyFeature."
+                };
+            }
+            if (/(control|respring|ram|device|settings|battery|volume|brightness|system)/.test(text)) {
+                return {
+                    category: "control",
+                    icon: "fa-solid fa-sliders",
+                    gradient: "linear-gradient(135deg, #007aff, #00c7be)",
+                    displayDescription: rawDescription || "Published on RoutineHub by iAnyFeature."
+                };
+            }
+            return {
+                category: "tools",
+                icon: "fa-solid fa-bolt",
+                gradient: "linear-gradient(135deg, #5856d6, #af52de)",
+                displayDescription: rawDescription || "Published on RoutineHub by iAnyFeature."
+            };
+        }
+
+        function enrichShortcutsList(rawList) {
+            return rawList.map(item => {
+                const style = inferShortcutStyle(item.name, item.description);
+                return {
+                    ...item,
+                    category: style.category,
+                    icon: style.icon,
+                    gradient: style.gradient,
+                    description: style.displayDescription
+                };
+            });
+        }
+
+        function updateSyncBadge(mode, text) {
+            const pill = document.getElementById('rh-sync-status');
+            const label = document.getElementById('rh-sync-text');
+            if (!pill || !label) return;
+
+            pill.classList.remove('syncing', 'offline');
+            if (mode === 'syncing') pill.classList.add('syncing');
+            if (mode === 'offline') pill.classList.add('offline');
+            label.innerText = text;
+        }
+
+        function applyRoutineHubState(state) {
+            shortcutsCatalog = enrichShortcutsList(state.shortcuts || []);
+
+            const count = state.stats?.shortcutsCount || shortcutsCatalog.length;
+            const downloads = state.stats?.totalDownloads ?? shortcutsCatalog.reduce((sum, s) => sum + (Number(s.downloads) || 0), 0);
+            const publishes = state.stats?.publishesLastYear || 13;
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = typeof val === 'number' ? val.toLocaleString() : val;
+            };
+
+            setText('rh-stat-shortcuts', count);
+            setText('rh-stat-downloads', downloads);
+            setText('rh-stat-publishes', publishes);
+            setText('header-shortcut-count', count);
+            setText('home-shortcut-cta-count', count);
+            setText('bento-shortcut-count', count);
+
+            if (state.bio) {
+                setText('rh-bio', state.bio);
+            }
+
+            if (state.avatarUrl && state.avatarUrl.startsWith('http')) {
+                const avatarEl = document.getElementById('rh-avatar');
+                if (avatarEl) avatarEl.src = state.avatarUrl;
+            }
+
+            // Update category pill counters dynamically
+            setText('cat-count-all', shortcutsCatalog.length);
+            setText('cat-count-control', shortcutsCatalog.filter(s => s.category === 'control').length);
+            setText('cat-count-tools', shortcutsCatalog.filter(s => s.category === 'tools').length);
+            setText('cat-count-fun', shortcutsCatalog.filter(s => s.category === 'fun').length);
+
+            renderShortcuts();
+        }
+
+        function parseRoutineHubHtml(htmlText) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+
+            // 1. Parse shortcut links (`a[href*="/shortcut/"]`)
+            const anchors = Array.from(doc.querySelectorAll('a[href*="/shortcut/"]'));
+            const seenUrls = new Set();
+            const parsedShortcuts = [];
+
+            for (const a of anchors) {
+                const rawHref = a.getAttribute('href') || '';
+                if (!rawHref.includes('/shortcut/')) continue;
+
+                const fullUrl = rawHref.startsWith('http')
+                    ? rawHref
+                    : `https://routinehub.co${rawHref.startsWith('/') ? '' : '/'}${rawHref}`;
+
+                if (seenUrls.has(fullUrl)) continue;
+                seenUrls.add(fullUrl);
+
+                // Extract structured lines from inside the shortcut card anchor
+                const lines = a.innerText
+                    .split('\n')
+                    .map(line => line.trim())
+                    .filter(Boolean);
+
+                if (lines.length === 0) continue;
+
+                const name = lines[0];
+                // Filter out price/stat tokens ("Free", pure numbers) to get the description
+                const nonStatLines = lines.slice(1).filter(l => l.toLowerCase() !== 'free' && !/^\d[\d,]*$/.test(l));
+                const description = nonStatLines.join(' ') || 'Apple Shortcut on RoutineHub.';
+
+                // Extract trailing download & favorite counts
+                const numericTokens = lines
+                    .slice(1)
+                    .filter(l => /^\d[\d,]*$/.test(l))
+                    .map(n => parseInt(n.replace(/,/g, ''), 10));
+
+                const downloads = numericTokens.length >= 1 ? numericTokens[0] : 0;
+                const favorites = numericTokens.length >= 2 ? numericTokens[1] : 0;
+
+                parsedShortcuts.push({
+                    name,
+                    description,
+                    downloads,
+                    favorites,
+                    routinehubUrl: fullUrl,
+                    icloudUrl: ""
+                });
+            }
+
+            if (parsedShortcuts.length === 0) {
+                throw new Error('No shortcut entries detected in RoutineHub response');
+            }
+
+            // 2. Extract author overview stats
+            const bodyText = doc.body ? doc.body.innerText : '';
+            const shortcutsMatch = bodyText.match(/Shortcuts\s+(\d[\d,]*)/i);
+            const downloadsMatch = bodyText.match(/Downloads\s+(\d[\d,]*)/i);
+            const publishesMatch = bodyText.match(/(\d[\d,]*)\s+publishes\s+in\s+the\s+last\s+year/i);
+
+            const totalDownloadsParsed = downloadsMatch
+                ? parseInt(downloadsMatch[1].replace(/,/g, ''), 10)
+                : parsedShortcuts.reduce((acc, s) => acc + s.downloads, 0);
+
+            const shortcutsCountParsed = shortcutsMatch
+                ? parseInt(shortcutsMatch[1].replace(/,/g, ''), 10)
+                : parsedShortcuts.length;
+
+            const publishesLastYearParsed = publishesMatch
+                ? parseInt(publishesMatch[1].replace(/,/g, ''), 10)
+                : 13;
+
+            // 3. Extract RoutineHub profile picture if valid
+            const avatarImg = doc.querySelector('img[alt*="Profile picture"], img[src*="routinehub"]');
+            let avatarUrl = '';
+            if (avatarImg) {
+                const src = avatarImg.getAttribute('src') || '';
+                if (src.startsWith('http')) avatarUrl = src;
+                else if (src.startsWith('/')) avatarUrl = `https://routinehub.co${src}`;
+            }
+
+            return {
+                stats: {
+                    shortcutsCount: shortcutsCountParsed,
+                    totalDownloads: totalDownloadsParsed,
+                    publishesLastYear: publishesLastYearParsed
+                },
+                bio: fallbackRoutineHubState.bio,
+                avatarUrl,
+                shortcuts: parsedShortcuts
+            };
+        }
+
+        async function fetchWithTimeout(url, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { signal: controller.signal });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function syncRoutineHubData(manualTrigger = false) {
+            const syncIcon = document.getElementById('rh-sync-icon');
+            const syncBtn = document.getElementById('rh-sync-btn');
+            if (syncIcon) syncIcon.classList.add('fa-spin');
+            if (syncBtn) syncBtn.disabled = true;
+            updateSyncBadge('syncing', 'Syncing with RoutineHub...');
+
+            const targetUrl = `${ROUTINEHUB_PROFILE_URL}?_t=${Date.now()}`;
+            const proxies = [
+                async () => {
+                    const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
+                    const json = await res.json();
+                    if (!json || !json.contents) throw new Error('Empty allorigins payload');
+                    return json.contents;
+                },
+                async () => {
+                    const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`);
+                    return await res.text();
+                },
+                async () => {
+                    const res = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+                    return await res.text();
+                }
+            ];
+
+            let syncedState = null;
+            for (const proxyFn of proxies) {
+                try {
+                    const html = await proxyFn();
+                    syncedState = parseRoutineHubHtml(html);
+                    if (syncedState && syncedState.shortcuts.length > 0) break;
+                } catch (_) {
+                    // Try next CORS proxy
+                }
+            }
+
+            if (syncIcon) syncIcon.classList.remove('fa-spin');
+            if (syncBtn) syncBtn.disabled = false;
+
+            if (syncedState) {
+                const timestamp = Date.now();
+                localStorage.setItem(ROUTINEHUB_CACHE_KEY, JSON.stringify({
+                    timestamp,
+                    data: syncedState
+                }));
+                applyRoutineHubState(syncedState);
+                const timeStr = new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                updateSyncBadge('live', `Live Synced • ${timeStr}`);
+                if (manualTrigger) {
+                    showToast(`Synced ${syncedState.shortcuts.length} shortcuts from RoutineHub!`);
+                }
+            } else {
+                updateSyncBadge('offline', 'Cached Snapshot • RoutineHub');
+                if (manualTrigger) {
+                    showToast('Could not reach RoutineHub proxy — showing saved data.');
+                }
+            }
+        }
+
+        function initRoutineHubSync() {
+            let cachedEntry = null;
+            try {
+                const raw = localStorage.getItem(ROUTINEHUB_CACHE_KEY);
+                if (raw) cachedEntry = JSON.parse(raw);
+            } catch (_) {
+                cachedEntry = null;
+            }
+
+            if (cachedEntry && cachedEntry.data && Array.isArray(cachedEntry.data.shortcuts)) {
+                applyRoutineHubState(cachedEntry.data);
+                const age = Date.now() - (cachedEntry.timestamp || 0);
+                const timeStr = new Date(cachedEntry.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                updateSyncBadge('live', `Synced • ${timeStr}`);
+
+                // Auto-refresh in background if cache is older than 15 minutes
+                if (age > ROUTINEHUB_CACHE_TTL_MS) {
+                    syncRoutineHubData(false);
+                }
+            } else {
+                // Render built-in catalog immediately, then sync live from RoutineHub
+                applyRoutineHubState(fallbackRoutineHubState);
+                syncRoutineHubData(false);
+            }
+        }
 
         function renderShortcuts() {
             const grid = document.getElementById('shortcuts-grid');
@@ -2782,7 +3089,7 @@
                             <i class="${item.icon}"></i>
                         </div>
                         <div class="shortcut-metrics">
-                            <span title="RoutineHub Downloads"><i class="fa-solid fa-download" style="color: var(--primary);"></i> ${item.downloads}</span>
+                            <span title="RoutineHub Downloads"><i class="fa-solid fa-download" style="color: var(--primary);"></i> ${Number(item.downloads || 0).toLocaleString()}</span>
                             ${item.favorites > 0 ? `<span title="Favorites"><i class="fa-solid fa-heart" style="color: var(--pink);"></i> ${item.favorites}</span>` : ''}
                         </div>
                     </div>
@@ -2897,7 +3204,7 @@
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
-            renderShortcuts();
+            initRoutineHubSync();
 
             const initialHash = window.location.hash.replace('#', '');
             if (validPages.includes(initialHash)) {
